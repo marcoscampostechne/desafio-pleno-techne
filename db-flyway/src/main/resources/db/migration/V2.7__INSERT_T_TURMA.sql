@@ -1,0 +1,18 @@
+INSERT INTO T_TURMA (
+    ID_CURSO,
+    COD_TURMA,
+    NOME_TURMA,
+    ANO_LETIVO,
+    SEMESTRE,
+    TURNO,
+    VAGAS,
+    DATA_INICIO,
+    DATA_FIM,
+    ATIVO
+) VALUES
+    (1, 'ADS-SP-2026-1A',  'ADS SP 2026/1 - Turma A',  2026, 1, 'NOTURNO',    40, '2026-02-02', '2026-06-30', 1),
+    (1, 'ADS-SP-2026-1B',  'ADS SP 2026/1 - Turma B',  2026, 1, 'MATUTINO',   35, '2026-02-02', '2026-06-30', 1),
+    (2, 'ENG-SP-2026-1A',  'ENG SP 2026/1 - Turma A',  2026, 1, 'INTEGRAL',   30, '2026-02-02', '2026-06-30', 1),
+    (3, 'ADS-RJ-2026-1A',  'ADS RJ 2026/1 - Turma A',  2026, 1, 'NOTURNO',    40, '2026-02-09', '2026-07-03', 1),
+    (4, 'GTI-BH-2026-1A',  'GTI BH 2026/1 - Turma A',  2026, 1, 'VESPERTINO', 35, '2026-02-02', '2026-06-30', 1),
+    (5, 'ADS-POA-2026-1A', 'ADS POA 2026/1 - Turma A', 2026, 1, 'EAD',        50, '2026-02-16', '2026-07-10', 1);

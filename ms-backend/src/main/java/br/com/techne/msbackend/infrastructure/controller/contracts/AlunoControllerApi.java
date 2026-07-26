@@ -1,0 +1,42 @@
+package br.com.techne.msbackend.infrastructure.controller.contracts;
+
+import br.com.techne.msbackend.infrastructure.controller.dto.CreateAlunoRequest;
+import br.com.techne.msbackend.infrastructure.controller.dto.CreateAlunoResponse;
+import br.com.techne.msbackend.infrastructure.controller.dto.GetAlunoResponse;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@RequestMapping("/alunos")
+@Tag(name = "Alunos", description = "Operações de gerenciamento de alunos")
+public interface AlunoControllerApi {
+
+    @PostMapping(produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(summary = "Criar aluno", description = "Cadastra um novo aluno")
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "Aluno criado com sucesso"),
+            @ApiResponse(responseCode = "400", description = "Dados inválidos")
+    })
+    ResponseEntity<CreateAlunoResponse> criarAluno(@RequestBody CreateAlunoRequest request);
+
+    @GetMapping(value = "/{reg_academico}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(summary = "Buscar aluno", description = "Busca um aluno pelo registro acadêmico")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Aluno encontrado"),
+            @ApiResponse(responseCode = "404", description = "Aluno não encontrado")
+    })
+    ResponseEntity<GetAlunoResponse> buscarAlunoPorRegistroAcademico(
+            @Parameter(description = "Registro acadêmico do aluno", example = "ABC20260716ZYN1Z")
+            @PathVariable("reg_academico") String regAcademico);
+}
