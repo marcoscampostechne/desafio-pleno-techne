@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+.navbar {
+  background: var(--app-cta-bg) !important;
+  color: var(--app-accent) !important;
+  gap: 0.5rem;
+}
+
+.navbar__brand {
+  font-weight: 500;
+}
+
+.navbar__divider {
+  opacity: 0.7;
+}
+
+.navbar__subtitle {
+  font-weight: 400;
+  opacity: 0.9;
+}

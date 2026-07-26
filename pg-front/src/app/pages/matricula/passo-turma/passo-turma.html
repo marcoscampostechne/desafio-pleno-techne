@@ -1,0 +1,55 @@
+<section class="passo">
+  <div class="passo__card">
+    <p class="passo__step">Passo 2 de 2</p>
+    <h1 class="passo__title">Turma</h1>
+    <p class="passo__subtitle">Escolha uma turma disponível para o curso selecionado.</p>
+
+    @if (selecao(); as dados) {
+      <div class="passo__resumo">
+        <p>
+          <span class="passo__resumo-label">Unidade de Ensino</span>
+          <span class="passo__resumo-value">{{ dados.unidade.nome }}</span>
+        </p>
+        <p>
+          <span class="passo__resumo-label">Curso</span>
+          <span class="passo__resumo-value">{{ dados.curso.nome }}</span>
+        </p>
+      </div>
+    }
+
+    @if (carregando()) {
+      <p class="passo__status">Carregando turmas...</p>
+    } @else if (erro()) {
+      <p class="passo__status passo__status--erro">{{ erro() }}</p>
+    } @else if (turmasDoCurso().length === 0) {
+      <p class="passo__status">Nenhuma turma com vagas disponível para este curso.</p>
+    } @else {
+      <mat-radio-group class="passo__turmas" [formControl]="codigoTurma">
+        @for (turma of turmasDoCurso(); track turma.codigo) {
+          <mat-radio-button class="passo__turma" [value]="turma.codigo">
+            <span class="passo__turma-nome">{{ turma.nome }}</span>
+            <span class="passo__turma-meta">
+              {{ turma.turno }} · {{ turma.anoLetivo }}/{{ turma.semestre }} ·
+              {{ turma.vagas }} {{ turma.vagas === 1 ? 'vaga' : 'vagas' }}
+            </span>
+          </mat-radio-button>
+        }
+      </mat-radio-group>
+    }
+
+    <div class="passo__actions">
+      <button mat-stroked-button type="button" class="passo__back" (click)="voltar()">
+        Voltar
+      </button>
+      <button
+        mat-flat-button
+        type="button"
+        class="passo__next"
+        [disabled]="!podeAvancar()"
+        (click)="avancar()"
+      >
+        Próximo
+      </button>
+    </div>
+  </div>
+</section>

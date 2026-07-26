@@ -1,0 +1,37 @@
+import { TestBed } from '@angular/core/testing';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { provideRouter, Router } from '@angular/router';
+import { App } from './app';
+import { routes } from './app.routes';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+      providers: [provideRouter(routes), provideAnimationsAsync()],
+    }).compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    expect(app).toBeTruthy();
+  });
+
+  it('should render the home welcome screen', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('mat-toolbar')?.textContent).toContain('Desafio Pleno');
+    expect(compiled.querySelector('mat-toolbar')?.textContent).toContain(
+      'Gerenciador de Matricula',
+    );
+    expect(compiled.querySelector('h1')?.textContent).toContain('Bem-Vindo!');
+    expect(compiled.querySelector('.home__cta')?.textContent).toContain('Iniciar');
+  });
+});

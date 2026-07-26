@@ -1,0 +1,56 @@
+<section class="passo">
+  <div class="passo__card">
+    <p class="passo__step">Passo 1 de 2</p>
+    <h1 class="passo__title">Unidade e Curso</h1>
+    <p class="passo__subtitle">
+      Selecione a unidade de ensino e o curso desejado para continuar a matrícula.
+    </p>
+
+    <form class="passo__form" [formGroup]="form" (ngSubmit)="avancar()">
+      <mat-form-field appearance="outline" class="passo__field">
+        <mat-label>Unidade de Ensino</mat-label>
+        <mat-select formControlName="codigoUnidade">
+          @for (unidade of unidades(); track unidade.codigo) {
+            <mat-option [value]="unidade.codigo">
+              {{ unidade.nome }} ({{ unidade.cidade }}/{{ unidade.uf }})
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      @if (carregandoUnidades()) {
+        <p class="passo__status">Carregando unidades de ensino...</p>
+      } @else if (erroUnidades()) {
+        <p class="passo__status passo__status--erro">{{ erroUnidades() }}</p>
+      }
+
+      <mat-form-field appearance="outline" class="passo__field">
+        <mat-label>Curso</mat-label>
+        <mat-select formControlName="codigoCurso">
+          @for (curso of cursosDaUnidade(); track curso.codigo) {
+            <mat-option [value]="curso.codigo">
+              {{ curso.nome }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      @if (carregandoCursos()) {
+        <p class="passo__status">Carregando cursos...</p>
+      } @else if (erroCursos()) {
+        <p class="passo__status passo__status--erro">{{ erroCursos() }}</p>
+      }
+
+      <div class="passo__actions">
+        <button
+          mat-flat-button
+          type="submit"
+          class="passo__next"
+          [disabled]="!podeAvancar()"
+        >
+          Próximo
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
