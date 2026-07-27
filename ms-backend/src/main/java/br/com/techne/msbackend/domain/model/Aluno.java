@@ -4,14 +4,22 @@ import java.time.LocalDate;
 
 public class Aluno {
 
+    private Long id;
     private String registroAcademico;
     private String nome;
     private String email;
     private String cpf;
     private LocalDate dataNascimento;
     private String telefone;
-    private String matricula;
     private Boolean ativo;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(final Long id) {
+        this.id = id;
+    }
 
     public String getRegistroAcademico() {
         return registroAcademico;
@@ -59,14 +67,6 @@ public class Aluno {
 
     public void setTelefone(final String telefone) {
         this.telefone = telefone;
-    }
-
-    public String getMatricula() {
-        return matricula;
-    }
-
-    public void setMatricula(final String matricula) {
-        this.matricula = matricula;
     }
 
     public Boolean getAtivo() {

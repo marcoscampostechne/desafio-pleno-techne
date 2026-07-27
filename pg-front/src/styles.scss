@@ -32,3 +32,60 @@ body {
   margin: 0;
   height: 100%;
 }
+
+.manager-dialog-panel {
+  --mdc-dialog-container-color: var(--app-hero-bg);
+  --mat-dialog-container-max-width: 560px;
+
+  .mat-mdc-dialog-container .mdc-dialog__surface {
+    background: var(--app-hero-bg);
+    color: var(--app-accent-muted);
+    border-radius: 0.75rem;
+    padding-bottom: 0.5rem;
+    border: 1px solid rgb(132 255 255 / 16%);
+  }
+
+  .mat-mdc-dialog-title {
+    color: var(--app-accent) !important;
+    font-weight: 500;
+  }
+
+  .mat-mdc-dialog-content {
+    color: var(--app-accent-muted);
+  }
+
+  .mat-mdc-form-field {
+    width: 100%;
+  }
+
+  .mat-mdc-text-field-wrapper {
+    background: rgb(0 0 0 / 22%);
+  }
+
+  .mdc-text-field--outlined .mdc-notched-outline__leading,
+  .mdc-text-field--outlined .mdc-notched-outline__notch,
+  .mdc-text-field--outlined .mdc-notched-outline__trailing {
+    border-color: rgb(132 255 255 / 28%) !important;
+  }
+
+  .mat-mdc-form-field-label,
+  .mdc-floating-label,
+  .mat-mdc-select-placeholder {
+    color: var(--app-accent-muted) !important;
+  }
+
+  .mat-mdc-input-element,
+  .mat-mdc-select-value-text,
+  .mat-mdc-select-arrow {
+    color: var(--app-accent) !important;
+  }
+
+  input[type='date'].mat-mdc-input-element {
+    color-scheme: dark;
+  }
+}
+
+.manager-dialog-panel + .cdk-overlay-backdrop,
+.cdk-overlay-container .manager-dialog-backdrop {
+  background: rgb(0 20 20 / 65%);
+}

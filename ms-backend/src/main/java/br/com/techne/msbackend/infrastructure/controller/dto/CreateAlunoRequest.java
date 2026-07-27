@@ -6,17 +6,33 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class CreateAlunoRequest {
 
+    @NotBlank
+    @Size(max = 150)
     private String nome;
+
+    @NotBlank
+    @Email
+    @Size(max = 150)
     private String email;
+
+    @NotBlank
+    @Size(min = 11, max = 11)
     private String cpf;
 
+    @NotNull
     @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate dataNascimento;
 
+    @Size(max = 20)
     private String telefone;
 
     public CreateAlunoRequest() {}

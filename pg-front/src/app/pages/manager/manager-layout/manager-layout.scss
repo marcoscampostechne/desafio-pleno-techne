@@ -1,0 +1,147 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.manager {
+  display: flex;
+  min-height: 100dvh;
+  background: var(--app-hero-bg);
+  color: var(--app-accent-muted);
+}
+
+.manager__sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 248px;
+  flex-shrink: 0;
+  background: var(--app-cta-bg);
+  color: var(--app-accent);
+  padding: 1.5rem 0;
+  border-right: 1px solid rgb(132 255 255 / 12%);
+}
+
+.manager__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0 1.5rem 1.75rem;
+  border-bottom: 1px solid rgb(132 255 255 / 12%);
+  margin-bottom: 1rem;
+}
+
+.manager__brand-title {
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--app-accent);
+}
+
+.manager__brand-subtitle {
+  font-size: 0.8125rem;
+  color: var(--app-accent-muted);
+  opacity: 0.85;
+}
+
+.manager__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  padding: 0 0.75rem;
+}
+
+.manager__nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  border-radius: 999px;
+  color: var(--app-accent-muted);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.manager__nav-item:hover {
+  background: rgb(132 255 255 / 8%);
+  color: var(--app-accent);
+}
+
+.manager__nav-item--active {
+  background: rgb(132 255 255 / 14%);
+  color: var(--app-accent);
+  font-weight: 500;
+  box-shadow: inset 3px 0 0 var(--app-accent);
+  border-radius: 0.5rem;
+}
+
+.manager__nav-icon {
+  font-size: 1.375rem;
+  width: 1.375rem;
+  height: 1.375rem;
+  opacity: 0.95;
+}
+
+.manager__back {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0.75rem 0;
+  padding: 0.75rem 1rem;
+  color: var(--app-accent-muted);
+  text-decoration: none;
+  font-size: 0.875rem;
+  border-radius: 999px;
+}
+
+.manager__back:hover {
+  background: rgb(132 255 255 / 8%);
+  color: var(--app-accent);
+}
+
+.manager__content {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem;
+  overflow: auto;
+  background: var(--app-hero-bg);
+  color: var(--app-accent-muted);
+}
+
+@media (max-width: 768px) {
+  .manager {
+    flex-direction: column;
+  }
+
+  .manager__sidebar {
+    width: 100%;
+    padding-bottom: 0.75rem;
+    border-right: none;
+    border-bottom: 1px solid rgb(132 255 255 / 12%);
+  }
+
+  .manager__nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+
+  .manager__nav-item {
+    white-space: nowrap;
+  }
+
+  .manager__nav-item--active {
+    box-shadow: none;
+    border-radius: 999px;
+  }
+
+  .manager__back {
+    display: none;
+  }
+
+  .manager__content {
+    padding: 1.25rem;
+  }
+}

@@ -3,8 +3,10 @@ package br.com.techne.msbackend.infrastructure.mapper;
 import org.springframework.stereotype.Component;
 
 import br.com.techne.msbackend.domain.model.Turma;
+import br.com.techne.msbackend.infrastructure.controller.dto.CreateTurmaRequest;
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateTurmaResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.GetTurmaResponse;
+import br.com.techne.msbackend.infrastructure.controller.dto.UpdateTurmaRequest;
 import br.com.techne.msbackend.infrastructure.persistence.entity.TurmaEntity;
 
 @Component
@@ -24,6 +26,34 @@ public class TurmaMapper {
         domain.setDataFim(entity.getDataFim());
         domain.setAtivo(entity.getAtivo());
         return domain;
+    }
+
+    public Turma toDomain(final CreateTurmaRequest request) {
+        final Turma turma = new Turma();
+        turma.setCodigoCurso(request.getCodigoCurso());
+        turma.setCodigo(request.getCodigo());
+        turma.setNome(request.getNome());
+        turma.setAnoLetivo(request.getAnoLetivo());
+        turma.setSemestre(request.getSemestre());
+        turma.setTurno(request.getTurno());
+        turma.setVagas(request.getVagas());
+        turma.setDataInicio(request.getDataInicio());
+        turma.setDataFim(request.getDataFim());
+        return turma;
+    }
+
+    public Turma toDomain(final UpdateTurmaRequest request) {
+        final Turma turma = new Turma();
+        turma.setCodigoCurso(request.getCodigoCurso());
+        turma.setNome(request.getNome());
+        turma.setAnoLetivo(request.getAnoLetivo());
+        turma.setSemestre(request.getSemestre());
+        turma.setTurno(request.getTurno());
+        turma.setVagas(request.getVagas());
+        turma.setDataInicio(request.getDataInicio());
+        turma.setDataFim(request.getDataFim());
+        turma.setAtivo(request.getAtivo());
+        return turma;
     }
 
     public TurmaEntity toEntity(final Turma domain) {

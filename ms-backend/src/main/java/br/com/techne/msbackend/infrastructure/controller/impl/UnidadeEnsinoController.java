@@ -48,7 +48,7 @@ public class UnidadeEnsinoController implements UnidadeEnsinoControllerApi {
     @Override
     public ResponseEntity<CreateUnidadeEnsinoResponse> criar(final CreateUnidadeEnsinoRequest request) {
         try {
-            final UnidadeEnsino criada = createUnidadeEnsinoUseCase.execute(toDomain(request));
+            final UnidadeEnsino criada = createUnidadeEnsinoUseCase.execute(unidadeEnsinoMapper.toDomain(request));
             return ResponseEntity.status(HttpStatus.CREATED).body(unidadeEnsinoMapper.toCreateResponse(criada));
         } catch (final IllegalStateException ex) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, ex.getMessage());
@@ -76,17 +76,8 @@ public class UnidadeEnsinoController implements UnidadeEnsinoControllerApi {
     public ResponseEntity<GetUnidadeEnsinoResponse> atualizar(
             final String codigo, final UpdateUnidadeEnsinoRequest request) {
         try {
-            final UnidadeEnsino dados = new UnidadeEnsino();
-            dados.setNome(request.getNome());
-            dados.setCnpj(request.getCnpj());
-            dados.setEmail(request.getEmail());
-            dados.setTelefone(request.getTelefone());
-            dados.setEndereco(request.getEndereco());
-            dados.setCidade(request.getCidade());
-            dados.setUf(request.getUf());
-            dados.setCep(request.getCep());
-            dados.setAtivo(request.getAtivo());
-            return ResponseEntity.ok(unidadeEnsinoMapper.toResponse(updateUnidadeEnsinoUseCase.execute(codigo, dados)));
+            return ResponseEntity.ok(unidadeEnsinoMapper.toResponse(
+                    updateUnidadeEnsinoUseCase.execute(codigo, unidadeEnsinoMapper.toDomain(request))));
         } catch (final IllegalArgumentException ex) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, ex.getMessage());
         } catch (final IllegalStateException ex) {
@@ -102,19 +93,5 @@ public class UnidadeEnsinoController implements UnidadeEnsinoControllerApi {
         } catch (final IllegalArgumentException ex) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, ex.getMessage());
         }
-    }
-
-    private static UnidadeEnsino toDomain(final CreateUnidadeEnsinoRequest request) {
-        final UnidadeEnsino domain = new UnidadeEnsino();
-        domain.setCodigo(request.getCodigo());
-        domain.setNome(request.getNome());
-        domain.setCnpj(request.getCnpj());
-        domain.setEmail(request.getEmail());
-        domain.setTelefone(request.getTelefone());
-        domain.setEndereco(request.getEndereco());
-        domain.setCidade(request.getCidade());
-        domain.setUf(request.getUf());
-        domain.setCep(request.getCep());
-        return domain;
     }
 }

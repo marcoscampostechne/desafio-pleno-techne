@@ -1,16 +1,26 @@
 {
   "/unidades-ensino": {
-    "target": "http://localhost:8080",
+    "target": "http://localhost:8060",
     "secure": false,
     "changeOrigin": true
   },
   "/cursos": {
-    "target": "http://localhost:8080",
+    "target": "http://localhost:8060",
     "secure": false,
     "changeOrigin": true
   },
   "/turmas": {
-    "target": "http://localhost:8080",
+    "target": "http://localhost:8060",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/alunos": {
+    "target": "http://localhost:8060",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/disciplinas": {
+    "target": "http://localhost:8060",
     "secure": false,
     "changeOrigin": true
   }

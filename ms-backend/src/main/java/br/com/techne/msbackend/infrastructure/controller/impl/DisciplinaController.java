@@ -48,7 +48,7 @@ public class DisciplinaController implements DisciplinaControllerApi {
     @Override
     public ResponseEntity<CreateDisciplinaResponse> criar(final CreateDisciplinaRequest request) {
         try {
-            final Disciplina criada = createDisciplinaUseCase.execute(toDomain(request));
+            final Disciplina criada = createDisciplinaUseCase.execute(disciplinaMapper.toDomain(request));
             return ResponseEntity.status(HttpStatus.CREATED).body(disciplinaMapper.toCreateResponse(criada));
         } catch (final IllegalStateException ex) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, ex.getMessage());
@@ -82,13 +82,8 @@ public class DisciplinaController implements DisciplinaControllerApi {
             final String codigoDisciplina,
             final UpdateDisciplinaRequest request) {
         try {
-            final Disciplina dados = new Disciplina();
-            dados.setNome(request.getNome());
-            dados.setCargaHoraria(request.getCargaHoraria());
-            dados.setPeriodo(request.getPeriodo());
-            dados.setAtivo(request.getAtivo());
             return ResponseEntity.ok(disciplinaMapper.toResponse(
-                    updateDisciplinaUseCase.execute(codigoCurso, codigoDisciplina, dados)));
+                    updateDisciplinaUseCase.execute(codigoCurso, codigoDisciplina, disciplinaMapper.toDomain(request))));
         } catch (final IllegalArgumentException ex) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, ex.getMessage());
         }
@@ -102,15 +97,5 @@ public class DisciplinaController implements DisciplinaControllerApi {
         } catch (final IllegalArgumentException ex) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, ex.getMessage());
         }
-    }
-
-    private static Disciplina toDomain(final CreateDisciplinaRequest request) {
-        final Disciplina disciplina = new Disciplina();
-        disciplina.setCodigoCurso(request.getCodigoCurso());
-        disciplina.setCodigo(request.getCodigo());
-        disciplina.setNome(request.getNome());
-        disciplina.setCargaHoraria(request.getCargaHoraria());
-        disciplina.setPeriodo(request.getPeriodo());
-        return disciplina;
     }
 }

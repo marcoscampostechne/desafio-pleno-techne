@@ -1,0 +1,30 @@
+<div class="manager">
+  <aside class="manager__sidebar" aria-label="Menu do coordenador">
+    <div class="manager__brand">
+      <span class="manager__brand-title">Coordenação</span>
+      <span class="manager__brand-subtitle">Área do coordenador</span>
+    </div>
+
+    <nav class="manager__nav">
+      @for (item of menuItems; track item.route) {
+        <a
+          class="manager__nav-item"
+          [routerLink]="item.route"
+          routerLinkActive="manager__nav-item--active"
+        >
+          <mat-icon class="manager__nav-icon" aria-hidden="true">{{ item.icon }}</mat-icon>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <a class="manager__back" routerLink="/">
+      <mat-icon aria-hidden="true">arrow_back</mat-icon>
+      <span>Voltar ao site</span>
+    </a>
+  </aside>
+
+  <section class="manager__content">
+    <router-outlet />
+  </section>
+</div>

@@ -1,7 +1,9 @@
 <div class="app-shell">
-  <app-navbar />
+  @if (showNavbar()) {
+    <app-navbar />
+  }
 
-  <main class="app-shell__main">
+  <main class="app-shell__main" [class.app-shell__main--manager]="!showNavbar()">
     <router-outlet />
   </main>
 </div>

@@ -1,0 +1,58 @@
+<section class="manager-page">
+  <header class="manager-page__header">
+    <div>
+      <h1 class="manager-page__title">Alunos</h1>
+      <p class="manager-page__subtitle">Cadastro, edição e exclusão de alunos</p>
+    </div>
+    <button class="manager-page__cta" type="button" (click)="abrirCadastro()">
+      <mat-icon>add</mat-icon>
+      Novo aluno
+    </button>
+  </header>
+
+  @if (carregando()) {
+    <p class="manager-page__loading">Carregando alunos...</p>
+  } @else if (erro()) {
+    <p class="manager-page__error">{{ erro() }}</p>
+  } @else if (alunos().length === 0) {
+    <p class="manager-page__empty">Nenhum aluno cadastrado.</p>
+  } @else {
+    <div class="manager-page__table-wrap">
+      <table class="manager-page__table">
+        <thead>
+          <tr>
+            <th>Registro</th>
+            <th>Nome</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (aluno of alunos(); track aluno.registroAcademico) {
+            <tr>
+              <td>{{ aluno.registroAcademico }}</td>
+              <td>{{ aluno.nome }}</td>
+              <td>
+                <div class="manager-page__actions">
+                  <button
+                    mat-icon-button
+                    type="button"
+                    aria-label="Ver detalhes"
+                    (click)="abrirDetalhes(aluno)"
+                  >
+                    <mat-icon>search</mat-icon>
+                  </button>
+                  <button mat-icon-button type="button" aria-label="Editar" (click)="abrirEdicao(aluno)">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button mat-icon-button type="button" aria-label="Excluir" (click)="excluir(aluno)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

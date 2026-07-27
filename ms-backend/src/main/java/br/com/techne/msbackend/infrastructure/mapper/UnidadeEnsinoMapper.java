@@ -3,8 +3,10 @@ package br.com.techne.msbackend.infrastructure.mapper;
 import org.springframework.stereotype.Component;
 
 import br.com.techne.msbackend.domain.model.UnidadeEnsino;
+import br.com.techne.msbackend.infrastructure.controller.dto.CreateUnidadeEnsinoRequest;
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateUnidadeEnsinoResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.GetUnidadeEnsinoResponse;
+import br.com.techne.msbackend.infrastructure.controller.dto.UpdateUnidadeEnsinoRequest;
 import br.com.techne.msbackend.infrastructure.persistence.entity.UnidadeEnsinoEntity;
 
 @Component
@@ -23,6 +25,34 @@ public class UnidadeEnsinoMapper {
         domain.setUf(entity.getUf());
         domain.setCep(entity.getCep());
         domain.setAtivo(entity.getAtivo());
+        return domain;
+    }
+
+    public UnidadeEnsino toDomain(final CreateUnidadeEnsinoRequest request) {
+        final UnidadeEnsino domain = new UnidadeEnsino();
+        domain.setCodigo(request.getCodigo());
+        domain.setNome(request.getNome());
+        domain.setCnpj(request.getCnpj());
+        domain.setEmail(request.getEmail());
+        domain.setTelefone(request.getTelefone());
+        domain.setEndereco(request.getEndereco());
+        domain.setCidade(request.getCidade());
+        domain.setUf(request.getUf());
+        domain.setCep(request.getCep());
+        return domain;
+    }
+
+    public UnidadeEnsino toDomain(final UpdateUnidadeEnsinoRequest request) {
+        final UnidadeEnsino domain = new UnidadeEnsino();
+        domain.setNome(request.getNome());
+        domain.setCnpj(request.getCnpj());
+        domain.setEmail(request.getEmail());
+        domain.setTelefone(request.getTelefone());
+        domain.setEndereco(request.getEndereco());
+        domain.setCidade(request.getCidade());
+        domain.setUf(request.getUf());
+        domain.setCep(request.getCep());
+        domain.setAtivo(request.getAtivo());
         return domain;
     }
 

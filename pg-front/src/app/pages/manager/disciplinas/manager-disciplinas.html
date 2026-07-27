@@ -1,0 +1,66 @@
+<section class="manager-page">
+  <header class="manager-page__header">
+    <div>
+      <h1 class="manager-page__title">Disciplinas</h1>
+      <p class="manager-page__subtitle">Cadastro, edição e exclusão de disciplinas</p>
+    </div>
+    <button class="manager-page__cta" type="button" (click)="abrirCadastro()">
+      <mat-icon>add</mat-icon>
+      Nova disciplina
+    </button>
+  </header>
+
+  @if (carregando()) {
+    <p class="manager-page__loading">Carregando disciplinas...</p>
+  } @else if (erro()) {
+    <p class="manager-page__error">{{ erro() }}</p>
+  } @else if (disciplinas().length === 0) {
+    <p class="manager-page__empty">Nenhuma disciplina cadastrada.</p>
+  } @else {
+    <div class="manager-page__table-wrap">
+      <table class="manager-page__table">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Nome</th>
+            <th>Curso</th>
+            <th>Carga horária</th>
+            <th>Período</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (disciplina of disciplinas(); track disciplina.codigoCurso + disciplina.codigo) {
+            <tr>
+              <td>{{ disciplina.codigo }}</td>
+              <td>{{ disciplina.nome }}</td>
+              <td>{{ disciplina.codigoCurso }}</td>
+              <td>{{ disciplina.cargaHoraria }}h</td>
+              <td>{{ disciplina.periodo ?? '—' }}</td>
+              <td>
+                <div class="manager-page__actions">
+                  <button
+                    mat-icon-button
+                    type="button"
+                    aria-label="Editar"
+                    (click)="abrirEdicao(disciplina)"
+                  >
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button
+                    mat-icon-button
+                    type="button"
+                    aria-label="Excluir"
+                    (click)="excluir(disciplina)"
+                  >
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

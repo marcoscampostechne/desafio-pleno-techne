@@ -48,7 +48,7 @@ public class CursoController implements CursoControllerApi {
     @Override
     public ResponseEntity<CreateCursoResponse> criar(final CreateCursoRequest request) {
         try {
-            final Curso criado = createCursoUseCase.execute(toDomain(request));
+            final Curso criado = createCursoUseCase.execute(cursoMapper.toDomain(request));
             return ResponseEntity.status(HttpStatus.CREATED).body(cursoMapper.toCreateResponse(criado));
         } catch (final IllegalStateException ex) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, ex.getMessage());
@@ -72,14 +72,8 @@ public class CursoController implements CursoControllerApi {
     @Override
     public ResponseEntity<GetCursoResponse> atualizar(final String codigo, final UpdateCursoRequest request) {
         try {
-            final Curso dados = new Curso();
-            dados.setCodigoUnidade(request.getCodigoUnidade());
-            dados.setNome(request.getNome());
-            dados.setDescricao(request.getDescricao());
-            dados.setCargaHoraria(request.getCargaHoraria());
-            dados.setModalidade(request.getModalidade());
-            dados.setAtivo(request.getAtivo());
-            return ResponseEntity.ok(cursoMapper.toResponse(updateCursoUseCase.execute(codigo, dados)));
+            return ResponseEntity.ok(cursoMapper.toResponse(
+                    updateCursoUseCase.execute(codigo, cursoMapper.toDomain(request))));
         } catch (final IllegalArgumentException ex) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, ex.getMessage());
         } catch (final IllegalStateException ex) {
@@ -95,16 +89,5 @@ public class CursoController implements CursoControllerApi {
         } catch (final IllegalArgumentException ex) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, ex.getMessage());
         }
-    }
-
-    private static Curso toDomain(final CreateCursoRequest request) {
-        final Curso curso = new Curso();
-        curso.setCodigoUnidade(request.getCodigoUnidade());
-        curso.setCodigo(request.getCodigo());
-        curso.setNome(request.getNome());
-        curso.setDescricao(request.getDescricao());
-        curso.setCargaHoraria(request.getCargaHoraria());
-        curso.setModalidade(request.getModalidade());
-        return curso;
     }
 }

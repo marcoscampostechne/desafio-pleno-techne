@@ -1,0 +1,58 @@
+<section class="manager-page">
+  <header class="manager-page__header">
+    <div>
+      <h1 class="manager-page__title">Turmas</h1>
+      <p class="manager-page__subtitle">Cadastro, edição e exclusão de turmas</p>
+    </div>
+    <button class="manager-page__cta" type="button" (click)="abrirCadastro()">
+      <mat-icon>add</mat-icon>
+      Nova turma
+    </button>
+  </header>
+
+  @if (carregando()) {
+    <p class="manager-page__loading">Carregando turmas...</p>
+  } @else if (erro()) {
+    <p class="manager-page__error">{{ erro() }}</p>
+  } @else if (turmas().length === 0) {
+    <p class="manager-page__empty">Nenhuma turma cadastrada.</p>
+  } @else {
+    <div class="manager-page__table-wrap">
+      <table class="manager-page__table">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Nome</th>
+            <th>Curso</th>
+            <th>Ano/Semestre</th>
+            <th>Turno</th>
+            <th>Vagas</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (turma of turmas(); track turma.codigo) {
+            <tr>
+              <td>{{ turma.codigo }}</td>
+              <td>{{ turma.nome }}</td>
+              <td>{{ turma.codigoCurso }}</td>
+              <td>{{ turma.anoLetivo }}/{{ turma.semestre }}</td>
+              <td>{{ turma.turno }}</td>
+              <td>{{ turma.vagas }}</td>
+              <td>
+                <div class="manager-page__actions">
+                  <button mat-icon-button type="button" aria-label="Editar" (click)="abrirEdicao(turma)">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button mat-icon-button type="button" aria-label="Excluir" (click)="excluir(turma)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

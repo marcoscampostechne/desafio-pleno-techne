@@ -1,0 +1,75 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: db-flyway-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ms_backend
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - desafio-pleno
+
+  migrate:
+    image: flyway/flyway:11.8.2
+    container_name: db-flyway-migrate
+    command: >
+      -url=jdbc:mysql://mysql:3306/ms_backend?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+      -user=root
+      -password=root
+      -baselineOnMigrate=true
+      -connectRetries=60
+      migrate
+    volumes:
+      - ./db-flyway/src/main/resources/db/migration:/flyway/sql
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - desafio-pleno
+    restart: "no"
+
+  ms-backend:
+    build:
+      context: ./ms-backend
+      dockerfile: Dockerfile
+    container_name: ms-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/ms_backend?createDatabaseIfNotExist=false&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    ports:
+      - "8060:8060"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - desafio-pleno
+
+  pg-front:
+    build:
+      context: ./pg-front
+      dockerfile: Dockerfile
+    container_name: pg-front
+    ports:
+      - "4200:80"
+    depends_on:
+      - ms-backend
+    networks:
+      - desafio-pleno
+
+volumes:
+  mysql_data:
+
+networks:
+  desafio-pleno:
+    driver: bridge

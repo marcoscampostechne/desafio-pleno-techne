@@ -36,9 +36,6 @@ public class AlunoEntity {
     @Column(name = "NUM_TELEFONE", length = 20)
     private String telefone;
 
-    @Column(name = "NUM_MATRICULA", nullable = false, unique = true, length = 30)
-    private String matricula;
-
     @Column(name = "ATIVO", nullable = false)
     private Boolean ativo = true;
 
@@ -96,14 +93,6 @@ public class AlunoEntity {
 
     public void setTelefone(final String telefone) {
         this.telefone = telefone;
-    }
-
-    public String getMatricula() {
-        return matricula;
-    }
-
-    public void setMatricula(final String matricula) {
-        this.matricula = matricula;
     }
 
     public Boolean getAtivo() {

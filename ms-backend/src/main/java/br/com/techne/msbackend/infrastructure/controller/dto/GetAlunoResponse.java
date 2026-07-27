@@ -17,7 +17,6 @@ public class GetAlunoResponse {
     private LocalDate dataNascimento;
 
     private String telefone;
-    private String matricula;
     private Boolean ativo;
 
     public GetAlunoResponse() {}
@@ -29,7 +28,6 @@ public class GetAlunoResponse {
             final String cpf,
             final LocalDate dataNascimento,
             final String telefone,
-            final String matricula,
             final Boolean ativo) {
         this.registroAcademico = registroAcademico;
         this.nome = nome;
@@ -37,7 +35,6 @@ public class GetAlunoResponse {
         this.cpf = cpf;
         this.dataNascimento = dataNascimento;
         this.telefone = telefone;
-        this.matricula = matricula;
         this.ativo = ativo;
     }
 
@@ -87,14 +84,6 @@ public class GetAlunoResponse {
 
     public void setTelefone(final String telefone) {
         this.telefone = telefone;
-    }
-
-    public String getMatricula() {
-        return matricula;
-    }
-
-    public void setMatricula(final String matricula) {
-        this.matricula = matricula;
     }
 
     public Boolean getAtivo() {

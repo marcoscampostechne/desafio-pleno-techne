@@ -48,7 +48,7 @@ public class TurmaController implements TurmaControllerApi {
     @Override
     public ResponseEntity<CreateTurmaResponse> criar(final CreateTurmaRequest request) {
         try {
-            final Turma criada = createTurmaUseCase.execute(toDomain(request));
+            final Turma criada = createTurmaUseCase.execute(turmaMapper.toDomain(request));
             return ResponseEntity.status(HttpStatus.CREATED).body(turmaMapper.toCreateResponse(criada));
         } catch (final IllegalStateException ex) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, ex.getMessage());
@@ -72,17 +72,8 @@ public class TurmaController implements TurmaControllerApi {
     @Override
     public ResponseEntity<GetTurmaResponse> atualizar(final String codigo, final UpdateTurmaRequest request) {
         try {
-            final Turma dados = new Turma();
-            dados.setCodigoCurso(request.getCodigoCurso());
-            dados.setNome(request.getNome());
-            dados.setAnoLetivo(request.getAnoLetivo());
-            dados.setSemestre(request.getSemestre());
-            dados.setTurno(request.getTurno());
-            dados.setVagas(request.getVagas());
-            dados.setDataInicio(request.getDataInicio());
-            dados.setDataFim(request.getDataFim());
-            dados.setAtivo(request.getAtivo());
-            return ResponseEntity.ok(turmaMapper.toResponse(updateTurmaUseCase.execute(codigo, dados)));
+            return ResponseEntity.ok(turmaMapper.toResponse(
+                    updateTurmaUseCase.execute(codigo, turmaMapper.toDomain(request))));
         } catch (final IllegalArgumentException ex) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, ex.getMessage());
         } catch (final IllegalStateException ex) {
@@ -98,19 +89,5 @@ public class TurmaController implements TurmaControllerApi {
         } catch (final IllegalArgumentException ex) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, ex.getMessage());
         }
-    }
-
-    private static Turma toDomain(final CreateTurmaRequest request) {
-        final Turma turma = new Turma();
-        turma.setCodigoCurso(request.getCodigoCurso());
-        turma.setCodigo(request.getCodigo());
-        turma.setNome(request.getNome());
-        turma.setAnoLetivo(request.getAnoLetivo());
-        turma.setSemestre(request.getSemestre());
-        turma.setTurno(request.getTurno());
-        turma.setVagas(request.getVagas());
-        turma.setDataInicio(request.getDataInicio());
-        turma.setDataFim(request.getDataFim());
-        return turma;
     }
 }

@@ -3,8 +3,10 @@ package br.com.techne.msbackend.infrastructure.mapper;
 import org.springframework.stereotype.Component;
 
 import br.com.techne.msbackend.domain.model.Disciplina;
+import br.com.techne.msbackend.infrastructure.controller.dto.CreateDisciplinaRequest;
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateDisciplinaResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.GetDisciplinaResponse;
+import br.com.techne.msbackend.infrastructure.controller.dto.UpdateDisciplinaRequest;
 import br.com.techne.msbackend.infrastructure.persistence.entity.DisciplinaEntity;
 
 @Component
@@ -20,6 +22,25 @@ public class DisciplinaMapper {
         domain.setPeriodo(entity.getPeriodo());
         domain.setAtivo(entity.getAtivo());
         return domain;
+    }
+
+    public Disciplina toDomain(final CreateDisciplinaRequest request) {
+        final Disciplina disciplina = new Disciplina();
+        disciplina.setCodigoCurso(request.getCodigoCurso());
+        disciplina.setCodigo(request.getCodigo());
+        disciplina.setNome(request.getNome());
+        disciplina.setCargaHoraria(request.getCargaHoraria());
+        disciplina.setPeriodo(request.getPeriodo());
+        return disciplina;
+    }
+
+    public Disciplina toDomain(final UpdateDisciplinaRequest request) {
+        final Disciplina disciplina = new Disciplina();
+        disciplina.setNome(request.getNome());
+        disciplina.setCargaHoraria(request.getCargaHoraria());
+        disciplina.setPeriodo(request.getPeriodo());
+        disciplina.setAtivo(request.getAtivo());
+        return disciplina;
     }
 
     public DisciplinaEntity toEntity(final Disciplina domain) {

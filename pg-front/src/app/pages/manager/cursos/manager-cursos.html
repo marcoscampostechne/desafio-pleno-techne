@@ -1,0 +1,56 @@
+<section class="manager-page">
+  <header class="manager-page__header">
+    <div>
+      <h1 class="manager-page__title">Cursos</h1>
+      <p class="manager-page__subtitle">Cadastro, edição e exclusão de cursos</p>
+    </div>
+    <button class="manager-page__cta" type="button" (click)="abrirCadastro()">
+      <mat-icon>add</mat-icon>
+      Novo curso
+    </button>
+  </header>
+
+  @if (carregando()) {
+    <p class="manager-page__loading">Carregando cursos...</p>
+  } @else if (erro()) {
+    <p class="manager-page__error">{{ erro() }}</p>
+  } @else if (cursos().length === 0) {
+    <p class="manager-page__empty">Nenhum curso cadastrado.</p>
+  } @else {
+    <div class="manager-page__table-wrap">
+      <table class="manager-page__table">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Nome</th>
+            <th>Unidade</th>
+            <th>Carga horária</th>
+            <th>Modalidade</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (curso of cursos(); track curso.codigo) {
+            <tr>
+              <td>{{ curso.codigo }}</td>
+              <td>{{ curso.nome }}</td>
+              <td>{{ curso.codigoUnidade }}</td>
+              <td>{{ curso.cargaHoraria }}h</td>
+              <td>{{ curso.modalidade }}</td>
+              <td>
+                <div class="manager-page__actions">
+                  <button mat-icon-button type="button" aria-label="Editar" (click)="abrirEdicao(curso)">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button mat-icon-button type="button" aria-label="Excluir" (click)="excluir(curso)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

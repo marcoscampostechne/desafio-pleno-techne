@@ -9,21 +9,28 @@ if ! docker compose version &>/dev/null; then
   COMPOSE_CMD=(docker-compose)
 fi
 
+# Prefer consolidated compose at repo root when available
+if [[ -f "$ROOT_DIR/../docker-compose.yml" ]]; then
+  COMPOSE_DIR="$(cd "$ROOT_DIR/.." && pwd)"
+  COMPOSE_ARGS=(-f "$COMPOSE_DIR/docker-compose.yml")
+  MYSQL_SERVICE=mysql
+else
+  COMPOSE_DIR="$ROOT_DIR"
+  COMPOSE_ARGS=()
+  MYSQL_SERVICE=mysql
+fi
+
 echo "==> Subindo MySQL com Docker Compose..."
-"${COMPOSE_CMD[@]}" up -d
+(
+  cd "$COMPOSE_DIR"
+  "${COMPOSE_CMD[@]}" "${COMPOSE_ARGS[@]}" up -d "$MYSQL_SERVICE"
+)
 
 echo "==> Aguardando MySQL ficar healthy..."
 TIMEOUT_SECONDS="${TIMEOUT_SECONDS:-120}"
 ELAPSED=0
 while true; do
-  STATUS="$("${COMPOSE_CMD[@]}" ps --format json 2>/dev/null \
-    | grep -o '"Health":"[^"]*"' \
-    | head -n1 \
-    | cut -d'"' -f4 || true)"
-
-  if [[ -z "$STATUS" ]]; then
-    STATUS="$(docker inspect --format='{{.State.Health.Status}}' db-flyway-mysql 2>/dev/null || true)"
-  fi
+  STATUS="$(docker inspect --format='{{.State.Health.Status}}' db-flyway-mysql 2>/dev/null || true)"
 
   if [[ "$STATUS" == "healthy" ]]; then
     echo "==> MySQL pronto (${STATUS})."

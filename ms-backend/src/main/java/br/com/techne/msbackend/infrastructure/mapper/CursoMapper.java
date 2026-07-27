@@ -3,8 +3,10 @@ package br.com.techne.msbackend.infrastructure.mapper;
 import org.springframework.stereotype.Component;
 
 import br.com.techne.msbackend.domain.model.Curso;
+import br.com.techne.msbackend.infrastructure.controller.dto.CreateCursoRequest;
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateCursoResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.GetCursoResponse;
+import br.com.techne.msbackend.infrastructure.controller.dto.UpdateCursoRequest;
 import br.com.techne.msbackend.infrastructure.persistence.entity.CursoEntity;
 
 @Component
@@ -21,6 +23,28 @@ public class CursoMapper {
         domain.setModalidade(entity.getModalidade());
         domain.setAtivo(entity.getAtivo());
         return domain;
+    }
+
+    public Curso toDomain(final CreateCursoRequest request) {
+        final Curso curso = new Curso();
+        curso.setCodigoUnidade(request.getCodigoUnidade());
+        curso.setCodigo(request.getCodigo());
+        curso.setNome(request.getNome());
+        curso.setDescricao(request.getDescricao());
+        curso.setCargaHoraria(request.getCargaHoraria());
+        curso.setModalidade(request.getModalidade());
+        return curso;
+    }
+
+    public Curso toDomain(final UpdateCursoRequest request) {
+        final Curso curso = new Curso();
+        curso.setCodigoUnidade(request.getCodigoUnidade());
+        curso.setNome(request.getNome());
+        curso.setDescricao(request.getDescricao());
+        curso.setCargaHoraria(request.getCargaHoraria());
+        curso.setModalidade(request.getModalidade());
+        curso.setAtivo(request.getAtivo());
+        return curso;
     }
 
     public CursoEntity toEntity(final Curso domain) {
