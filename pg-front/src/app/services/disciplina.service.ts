@@ -1,6 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 import {
   CreateDisciplinaPayload,
   Disciplina,
@@ -10,7 +11,7 @@ import {
 @Injectable({ providedIn: 'root' })
 export class DisciplinaService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = '/disciplinas';
+  private readonly baseUrl = `${environment.apiUrl}/disciplinas`;
 
   listar(codigoCurso?: string): Observable<Disciplina[]> {
     let params = new HttpParams();

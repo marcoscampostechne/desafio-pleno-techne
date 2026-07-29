@@ -1,6 +1,7 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatIconButton } from '@angular/material/button';
+import { MatDatepicker, MatDatepickerInput, MatDatepickerToggle } from '@angular/material/datepicker';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
@@ -8,7 +9,7 @@ import {
   MatDialogRef,
   MatDialogTitle,
 } from '@angular/material/dialog';
-import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatFormField, MatLabel, MatSuffix } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
@@ -20,6 +21,7 @@ import { UnidadeEnsino } from '../../../models/unidade-ensino';
 import { CursoService } from '../../../services/curso.service';
 import { TurmaService } from '../../../services/turma.service';
 import { UnidadeEnsinoService } from '../../../services/unidade-ensino.service';
+import { parseIsoDate, toIsoDate } from '../../../utils/br-masks';
 
 const TURNOS = ['MATUTINO', 'VESPERTINO', 'NOTURNO', 'INTEGRAL', 'EAD'] as const;
 
@@ -107,6 +109,10 @@ export class ManagerTurmas implements OnInit {
     MatInput,
     MatSelect,
     MatOption,
+    MatSuffix,
+    MatDatepicker,
+    MatDatepickerInput,
+    MatDatepickerToggle,
   ],
   template: `
     <h2 mat-dialog-title>{{ isEdit ? 'Editar turma' : 'Nova turma' }}</h2>
@@ -173,11 +179,15 @@ export class ManagerTurmas implements OnInit {
           </mat-form-field>
           <mat-form-field appearance="outline">
             <mat-label>Início</mat-label>
-            <input matInput type="date" formControlName="dataInicio" />
+            <input matInput [matDatepicker]="pickerInicio" formControlName="dataInicio" />
+            <mat-datepicker-toggle matIconSuffix [for]="pickerInicio" />
+            <mat-datepicker #pickerInicio />
           </mat-form-field>
           <mat-form-field appearance="outline">
             <mat-label>Fim</mat-label>
-            <input matInput type="date" formControlName="dataFim" />
+            <input matInput [matDatepicker]="pickerFim" formControlName="dataFim" />
+            <mat-datepicker-toggle matIconSuffix [for]="pickerFim" />
+            <mat-datepicker #pickerFim />
           </mat-form-field>
         </div>
         @if (erro()) {
@@ -213,23 +223,36 @@ export class TurmaFormDialog implements OnInit {
   protected readonly unidades = signal<UnidadeEnsino[]>([]);
   protected readonly cursos = signal<Curso[]>([]);
 
-  protected readonly form = this.fb.nonNullable.group({
-    codigoUnidade: ['', Validators.required],
-    codigoCurso: [
+  protected readonly form = this.fb.group({
+    codigoUnidade: this.fb.nonNullable.control('', Validators.required),
+    codigoCurso: this.fb.nonNullable.control(
       { value: this.data?.codigoCurso ?? '', disabled: true },
       Validators.required,
-    ],
-    codigo: [
+    ),
+    codigo: this.fb.nonNullable.control(
       { value: this.data?.codigo ?? '', disabled: this.isEdit },
       [Validators.required, Validators.maxLength(20)],
-    ],
-    nome: [this.data?.nome ?? '', [Validators.required, Validators.maxLength(100)]],
-    anoLetivo: [this.data?.anoLetivo ?? new Date().getFullYear(), [Validators.required, Validators.min(2000)]],
-    semestre: [this.data?.semestre ?? 1, [Validators.required, Validators.min(1), Validators.max(2)]],
-    turno: [this.data?.turno ?? 'MATUTINO', Validators.required],
-    vagas: [this.data?.vagas ?? 40, [Validators.required, Validators.min(1)]],
-    dataInicio: [this.data?.dataInicio ?? ''],
-    dataFim: [this.data?.dataFim ?? ''],
+    ),
+    nome: this.fb.nonNullable.control(this.data?.nome ?? '', [
+      Validators.required,
+      Validators.maxLength(100),
+    ]),
+    anoLetivo: this.fb.nonNullable.control(
+      this.data?.anoLetivo ?? new Date().getFullYear(),
+      [Validators.required, Validators.min(2000)],
+    ),
+    semestre: this.fb.nonNullable.control(this.data?.semestre ?? 1, [
+      Validators.required,
+      Validators.min(1),
+      Validators.max(2),
+    ]),
+    turno: this.fb.nonNullable.control(this.data?.turno ?? 'MATUTINO', Validators.required),
+    vagas: this.fb.nonNullable.control(this.data?.vagas ?? 40, [
+      Validators.required,
+      Validators.min(1),
+    ]),
+    dataInicio: this.fb.control<Date | null>(parseIsoDate(this.data?.dataInicio)),
+    dataFim: this.fb.control<Date | null>(parseIsoDate(this.data?.dataFim)),
   });
 
   private readonly codigoUnidadeSelecionada = toSignal(
@@ -310,6 +333,9 @@ export class TurmaFormDialog implements OnInit {
     this.salvando.set(true);
     this.erro.set(null);
 
+    const dataInicio = value.dataInicio ? toIsoDate(value.dataInicio) : undefined;
+    const dataFim = value.dataFim ? toIsoDate(value.dataFim) : undefined;
+
     if (this.isEdit) {
       this.turmaService
         .atualizar(this.data!.codigo, {
@@ -319,8 +345,8 @@ export class TurmaFormDialog implements OnInit {
           semestre: value.semestre,
           turno: value.turno,
           vagas: value.vagas,
-          dataInicio: value.dataInicio || undefined,
-          dataFim: value.dataFim || undefined,
+          dataInicio,
+          dataFim,
         })
         .subscribe({
           next: () => this.dialogRef.close(true),
@@ -341,8 +367,8 @@ export class TurmaFormDialog implements OnInit {
         semestre: value.semestre,
         turno: value.turno,
         vagas: value.vagas,
-        dataInicio: value.dataInicio || undefined,
-        dataFim: value.dataFim || undefined,
+        dataInicio,
+        dataFim,
       })
       .subscribe({
         next: () => this.dialogRef.close(true),
@@ -353,3 +379,4 @@ export class TurmaFormDialog implements OnInit {
       });
   }
 }
+

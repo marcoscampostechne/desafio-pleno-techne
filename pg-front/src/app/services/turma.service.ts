@@ -1,12 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 import { CreateTurmaPayload, Turma, UpdateTurmaPayload } from '../models/turma';
 
 @Injectable({ providedIn: 'root' })
 export class TurmaService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = '/turmas';
+  private readonly baseUrl = `${environment.apiUrl}/turmas`;
 
   listar(): Observable<Turma[]> {
     return this.http.get<Turma[]>(this.baseUrl);

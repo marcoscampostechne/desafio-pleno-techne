@@ -67,6 +67,7 @@ export class PassoTurma implements OnInit {
 
     if (turma) {
       this.matriculaState.definirTurma(turma);
+      void this.router.navigate(['/matricula/aluno']);
     }
   }
 

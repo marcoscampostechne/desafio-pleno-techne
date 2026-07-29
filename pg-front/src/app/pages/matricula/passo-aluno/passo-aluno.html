@@ -1,0 +1,170 @@
+<section class="passo">
+  <div class="passo__card">
+    @if (etapa() === 'revisao') {
+      <p class="passo__step">Passo Final</p>
+      <h1 class="passo__title">Confira seus dados</h1>
+      <p class="passo__subtitle">
+        Revise as informações selecionadas e preenchidas antes de efetivar a matrícula.
+      </p>
+
+      @if (conferencia(); as dados) {
+        <div class="passo__resumo">
+          <p>
+            <span class="passo__resumo-label">Unidade de Ensino</span>
+            <span class="passo__resumo-value">{{ dados.unidadeNome }}</span>
+          </p>
+          <p>
+            <span class="passo__resumo-label">Curso</span>
+            <span class="passo__resumo-value">{{ dados.cursoNome }}</span>
+          </p>
+          <p>
+            <span class="passo__resumo-label">Turma</span>
+            <span class="passo__resumo-value">
+              {{ dados.turmaNome }} ({{ dados.turmaCodigo }}) · {{ dados.turmaTurno }} ·
+              {{ dados.turmaPeriodo }}
+            </span>
+          </p>
+        </div>
+
+        <div class="passo__resumo">
+          <p>
+            <span class="passo__resumo-label">Nome</span>
+            <span class="passo__resumo-value">{{ dados.nome }}</span>
+          </p>
+          <p>
+            <span class="passo__resumo-label">E-mail</span>
+            <span class="passo__resumo-value">{{ dados.email }}</span>
+          </p>
+          <p>
+            <span class="passo__resumo-label">CPF</span>
+            <span class="passo__resumo-value">{{ dados.cpf }}</span>
+          </p>
+          <p>
+            <span class="passo__resumo-label">Data de nascimento</span>
+            <span class="passo__resumo-value">{{ dados.dataNascimento }}</span>
+          </p>
+          <p>
+            <span class="passo__resumo-label">Telefone</span>
+            <span class="passo__resumo-value">{{ dados.telefone }}</span>
+          </p>
+        </div>
+      }
+
+      @if (erro()) {
+        <p class="passo__status passo__status--erro">{{ erro() }}</p>
+      }
+
+      <div class="passo__actions">
+        <button
+          mat-stroked-button
+          type="button"
+          class="passo__back"
+          [disabled]="salvando()"
+          (click)="voltarParaCadastro()"
+        >
+          Voltar
+        </button>
+        <button
+          mat-flat-button
+          type="button"
+          class="passo__next"
+          [disabled]="salvando()"
+          (click)="efetivar()"
+        >
+          {{ salvando() ? 'Enviando...' : 'Efetivar matrícula' }}
+        </button>
+      </div>
+    } @else {
+      <p class="passo__step">Passo 3 de 3</p>
+      <h1 class="passo__title">Cadastro do Aluno</h1>
+      <p class="passo__subtitle">
+        Para efetivar sua matricula é necessário cadastrar os seus dados.
+      </p>
+
+      @if (selecao(); as dados) {
+        <div class="passo__resumo">
+          <p>
+            <span class="passo__resumo-label">Unidade de Ensino</span>
+            <span class="passo__resumo-value">{{ dados.unidade.nome }}</span>
+          </p>
+          <p>
+            <span class="passo__resumo-label">Curso</span>
+            <span class="passo__resumo-value">{{ dados.curso.nome }}</span>
+          </p>
+          @if (dados.turma; as turma) {
+            <p>
+              <span class="passo__resumo-label">Turma</span>
+              <span class="passo__resumo-value">{{ turma.nome }}</span>
+            </p>
+          }
+        </div>
+      }
+
+      <form class="passo__form" [formGroup]="form" (ngSubmit)="finalizar()">
+        <mat-form-field appearance="outline" class="passo__field">
+          <mat-label>Nome</mat-label>
+          <input matInput formControlName="nome" autocomplete="name" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="passo__field">
+          <mat-label>E-mail</mat-label>
+          <input matInput type="email" formControlName="email" autocomplete="email" />
+        </mat-form-field>
+
+        <div class="passo__row">
+          <mat-form-field appearance="outline" class="passo__field">
+            <mat-label>CPF</mat-label>
+            <input
+              matInput
+              formControlName="cpf"
+              maxlength="14"
+              inputmode="numeric"
+              placeholder="000.000.000-00"
+              autocomplete="off"
+              (input)="onCpfInput($event)"
+            />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="passo__field">
+            <mat-label>Data de nascimento</mat-label>
+            <input
+              matInput
+              [matDatepicker]="pickerNascimento"
+              formControlName="dataNascimento"
+              [max]="maxDataNascimento"
+            />
+            <mat-datepicker-toggle matIconSuffix [for]="pickerNascimento" />
+            <mat-datepicker #pickerNascimento />
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="passo__field">
+          <mat-label>Telefone</mat-label>
+          <input
+            matInput
+            formControlName="telefone"
+            maxlength="14"
+            inputmode="tel"
+            placeholder="(00)00000-0000"
+            autocomplete="tel"
+            (input)="onTelefoneInput($event)"
+          />
+        </mat-form-field>
+
+        <div class="passo__actions">
+          <button mat-stroked-button type="button" class="passo__back" (click)="voltar()">
+            Voltar
+          </button>
+          <button
+            mat-flat-button
+            type="submit"
+            class="passo__next"
+            [disabled]="form.invalid"
+          >
+            Finalizar
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</section>

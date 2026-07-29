@@ -9,6 +9,8 @@ public interface TurmaPort {
 
     Turma salvar(Turma turma);
 
+    Optional<Turma> buscarPorId(Long id);
+
     Optional<Turma> buscarPorCodigo(String codigo);
 
     List<Turma> listarAtivas();

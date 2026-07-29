@@ -1,6 +1,7 @@
 package br.com.techne.msbackend.application.usecases.interactors;
 
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import br.com.techne.msbackend.application.ports.AlunoPort;
 import br.com.techne.msbackend.application.usecases.UpdateAlunoUseCase;
@@ -16,6 +17,7 @@ public class UpdateAlunoInteractor implements UpdateAlunoUseCase {
     }
 
     @Override
+    @Transactional
     public Aluno execute(final String registroAcademico, final Aluno dados) {
         final Aluno existente = alunoPort.buscarPorRegistroAcademico(registroAcademico)
                 .orElseThrow(() -> new IllegalArgumentException(

@@ -9,6 +9,8 @@ public interface AlunoPort {
 
     Aluno salvar(Aluno aluno);
 
+    Optional<Aluno> buscarPorId(Long id);
+
     Optional<Aluno> buscarPorRegistroAcademico(String registroAcademico);
 
     List<Aluno> listarAtivos();

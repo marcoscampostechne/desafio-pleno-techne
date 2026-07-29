@@ -1,6 +1,7 @@
 package br.com.techne.msbackend.application.usecases.interactors;
 
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import br.com.techne.msbackend.application.ports.UnidadeEnsinoPort;
 import br.com.techne.msbackend.application.usecases.CreateUnidadeEnsinoUseCase;
@@ -16,6 +17,7 @@ public class CreateUnidadeEnsinoInteractor implements CreateUnidadeEnsinoUseCase
     }
 
     @Override
+    @Transactional
     public UnidadeEnsino execute(final UnidadeEnsino unidadeEnsino) {
         if (unidadeEnsinoPort.existePorCodigo(unidadeEnsino.getCodigo())) {
             throw new IllegalStateException(

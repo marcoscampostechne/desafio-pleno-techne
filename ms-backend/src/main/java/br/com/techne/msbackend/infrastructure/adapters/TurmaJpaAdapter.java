@@ -41,6 +41,11 @@ public class TurmaJpaAdapter implements TurmaPort {
     }
 
     @Override
+    public Optional<Turma> buscarPorId(final Long id) {
+        return repository.findById(id).map(mapper::toDomain).map(this::enrich);
+    }
+
+    @Override
     public Optional<Turma> buscarPorCodigo(final String codigo) {
         return repository.findByCodigo(codigo).map(mapper::toDomain).map(this::enrich);
     }

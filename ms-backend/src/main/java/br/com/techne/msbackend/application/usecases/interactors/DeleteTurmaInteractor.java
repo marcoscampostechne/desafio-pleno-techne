@@ -1,6 +1,7 @@
 package br.com.techne.msbackend.application.usecases.interactors;
 
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import br.com.techne.msbackend.application.ports.TurmaPort;
 import br.com.techne.msbackend.application.usecases.DeleteTurmaUseCase;
@@ -16,6 +17,7 @@ public class DeleteTurmaInteractor implements DeleteTurmaUseCase {
     }
 
     @Override
+    @Transactional
     public void execute(final String codigo) {
         final Turma existente = turmaPort.buscarPorCodigo(codigo)
                 .orElseThrow(() -> new IllegalArgumentException(

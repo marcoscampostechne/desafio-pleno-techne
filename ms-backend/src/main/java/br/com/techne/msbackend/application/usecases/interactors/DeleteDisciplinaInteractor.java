@@ -1,6 +1,7 @@
 package br.com.techne.msbackend.application.usecases.interactors;
 
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import br.com.techne.msbackend.application.ports.CursoPort;
 import br.com.techne.msbackend.application.ports.DisciplinaPort;
@@ -20,6 +21,7 @@ public class DeleteDisciplinaInteractor implements DeleteDisciplinaUseCase {
     }
 
     @Override
+    @Transactional
     public void execute(final String codigoCurso, final String codigoDisciplina) {
         final Curso curso = cursoPort.buscarPorCodigo(codigoCurso)
                 .orElseThrow(() -> new IllegalArgumentException(

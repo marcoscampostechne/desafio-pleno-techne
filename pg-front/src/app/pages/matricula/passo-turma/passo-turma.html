@@ -1,6 +1,6 @@
 <section class="passo">
   <div class="passo__card">
-    <p class="passo__step">Passo 2 de 2</p>
+    <p class="passo__step">Passo 2 de 3</p>
     <h1 class="passo__title">Turma</h1>
     <p class="passo__subtitle">Escolha uma turma disponível para o curso selecionado.</p>
 
@@ -22,7 +22,7 @@
     } @else if (erro()) {
       <p class="passo__status passo__status--erro">{{ erro() }}</p>
     } @else if (turmasDoCurso().length === 0) {
-      <p class="passo__status">Nenhuma turma com vagas disponível para este curso.</p>
+      <p class="passo__status">Não existe turma com vagas disponível para este curso.</p>
     } @else {
       <mat-radio-group class="passo__turmas" [formControl]="codigoTurma">
         @for (turma of turmasDoCurso(); track turma.codigo) {

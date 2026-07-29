@@ -1,0 +1,77 @@
+@use '../manager-page';
+
+.status-badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  border: 1px solid rgb(132 255 255 / 22%);
+  background: rgb(0 0 0 / 18%);
+}
+
+.status-badge[data-status='PENDENTE'] {
+  color: #ffd37a;
+  border-color: rgb(255 211 122 / 35%);
+}
+
+.status-badge[data-status='CONFIRMADA'] {
+  color: #7dffb2;
+  border-color: rgb(125 255 178 / 35%);
+}
+
+.status-badge[data-status='CANCELADA'] {
+  color: #ff8f8f;
+  border-color: rgb(255 143 143 / 35%);
+}
+
+.manager-dialog__columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.manager-dialog__column {
+  min-width: 0;
+}
+
+.manager-dialog__section-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--app-accent);
+}
+
+.manager-dialog__hint {
+  margin: 0;
+  color: var(--app-accent-muted);
+  font-size: 0.9rem;
+}
+
+.manager-dialog__btn-danger {
+  border: 1px solid rgb(255 120 120 / 45%);
+  background: transparent;
+  color: #ff9b9b;
+  border-radius: 0.5rem;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.manager-dialog__btn-danger:hover:not(:disabled) {
+  background: rgb(255 80 80 / 12%);
+}
+
+.manager-dialog__btn-danger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .manager-dialog__columns {
+    grid-template-columns: 1fr;
+  }
+}

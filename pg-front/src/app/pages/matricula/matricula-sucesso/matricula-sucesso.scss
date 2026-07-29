@@ -1,0 +1,62 @@
+:host {
+  display: flex;
+  flex: 1;
+  width: 100%;
+}
+
+.passo {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 2.5rem 1.5rem;
+  box-sizing: border-box;
+  background-color: var(--app-hero-bg);
+}
+
+.passo__card {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 36rem);
+  gap: 0.75rem;
+  box-sizing: border-box;
+}
+
+.passo__step {
+  margin: 0;
+  color: var(--app-accent);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.passo__title {
+  margin: 0;
+  color: var(--app-accent);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.passo__message {
+  margin: 0.5rem 0 1rem;
+  color: var(--app-accent-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.passo__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.75rem;
+}
+
+.passo__next {
+  min-width: 9rem;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  background-color: var(--app-cta-bg) !important;
+  color: var(--app-accent) !important;
+}

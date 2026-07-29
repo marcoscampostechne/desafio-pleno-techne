@@ -1,6 +1,7 @@
 package br.com.techne.msbackend.application.usecases.interactors;
 
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import br.com.techne.msbackend.application.ports.CursoPort;
 import br.com.techne.msbackend.application.ports.TurmaPort;
@@ -21,6 +22,7 @@ public class CreateTurmaInteractor implements CreateTurmaUseCase {
     }
 
     @Override
+    @Transactional
     public Turma execute(final Turma turma) {
         if (turmaPort.existePorCodigo(turma.getCodigo())) {
             throw new IllegalStateException("Já existe turma com o código: " + turma.getCodigo());

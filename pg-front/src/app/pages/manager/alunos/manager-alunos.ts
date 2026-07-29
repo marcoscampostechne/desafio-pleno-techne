@@ -1,6 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatIconButton } from '@angular/material/button';
+import { MatDatepicker, MatDatepickerInput, MatDatepickerToggle } from '@angular/material/datepicker';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
@@ -8,11 +9,21 @@ import {
   MatDialogRef,
   MatDialogTitle,
 } from '@angular/material/dialog';
-import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatFormField, MatLabel, MatSuffix } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import { Aluno } from '../../../models/aluno';
 import { AlunoService } from '../../../services/aluno.service';
+import {
+  cpfValidator,
+  formatCpf,
+  formatDateBr,
+  formatTelefoneBr,
+  onlyDigits,
+  parseIsoDate,
+  telefoneBrValidator,
+  toIsoDate,
+} from '../../../utils/br-masks';
 
 const DIALOG_OPTIONS = {
   width: '520px',
@@ -113,15 +124,15 @@ export class ManagerAlunos implements OnInit {
           </div>
           <div>
             <dt>CPF</dt>
-            <dd>{{ aluno.cpf }}</dd>
+            <dd>{{ cpfFormatado }}</dd>
           </div>
           <div>
             <dt>Data de nascimento</dt>
-            <dd>{{ aluno.dataNascimento }}</dd>
+            <dd>{{ dataNascimentoFormatada }}</dd>
           </div>
           <div>
             <dt>Telefone</dt>
-            <dd>{{ aluno.telefone || '—' }}</dd>
+            <dd>{{ telefoneFormatado }}</dd>
           </div>
           <div>
             <dt>Status</dt>
@@ -140,6 +151,12 @@ export class AlunoDetalhesDialog {
   private readonly dialogRef = inject(MatDialogRef<AlunoDetalhesDialog>);
   protected readonly aluno = inject<Aluno>(MAT_DIALOG_DATA);
 
+  protected readonly cpfFormatado = formatCpf(this.aluno.cpf);
+  protected readonly dataNascimentoFormatada = formatDateBr(this.aluno.dataNascimento);
+  protected readonly telefoneFormatado = this.aluno.telefone
+    ? formatTelefoneBr(this.aluno.telefone)
+    : '—';
+
   protected fechar(): void {
     this.dialogRef.close();
   }
@@ -154,6 +171,10 @@ export class AlunoDetalhesDialog {
     MatFormField,
     MatLabel,
     MatInput,
+    MatSuffix,
+    MatDatepicker,
+    MatDatepickerInput,
+    MatDatepickerToggle,
   ],
   template: `
     <h2 mat-dialog-title>{{ isEdit ? 'Editar aluno' : 'Novo aluno' }}</h2>
@@ -170,15 +191,38 @@ export class AlunoDetalhesDialog {
           </mat-form-field>
           <mat-form-field appearance="outline">
             <mat-label>CPF</mat-label>
-            <input matInput formControlName="cpf" maxlength="11" />
+            <input
+              matInput
+              formControlName="cpf"
+              maxlength="14"
+              inputmode="numeric"
+              placeholder="000.000.000-00"
+              autocomplete="off"
+              (input)="onCpfInput($event)"
+            />
           </mat-form-field>
           <mat-form-field appearance="outline">
             <mat-label>Data de nascimento</mat-label>
-            <input matInput type="date" formControlName="dataNascimento" />
+            <input
+              matInput
+              [matDatepicker]="pickerNascimento"
+              formControlName="dataNascimento"
+              [max]="maxDataNascimento"
+            />
+            <mat-datepicker-toggle matIconSuffix [for]="pickerNascimento" />
+            <mat-datepicker #pickerNascimento />
           </mat-form-field>
           <mat-form-field class="full" appearance="outline">
             <mat-label>Telefone</mat-label>
-            <input matInput formControlName="telefone" />
+            <input
+              matInput
+              formControlName="telefone"
+              maxlength="14"
+              inputmode="tel"
+              placeholder="(00)00000-0000"
+              autocomplete="tel"
+              (input)="onTelefoneInput($event)"
+            />
           </mat-form-field>
         </div>
         @if (erro()) {
@@ -208,14 +252,45 @@ export class AlunoFormDialog {
   protected readonly isEdit = !!this.data;
   protected readonly salvando = signal(false);
   protected readonly erro = signal<string | null>(null);
+  protected readonly maxDataNascimento = new Date();
 
-  protected readonly form = this.fb.nonNullable.group({
-    nome: [this.data?.nome ?? '', [Validators.required, Validators.maxLength(150)]],
-    email: [this.data?.email ?? '', [Validators.required, Validators.email, Validators.maxLength(150)]],
-    cpf: [this.data?.cpf ?? '', [Validators.required, Validators.pattern(/^\d{11}$/)]],
-    dataNascimento: [this.data?.dataNascimento ?? '', Validators.required],
-    telefone: [this.data?.telefone ?? ''],
+  protected readonly form = this.fb.group({
+    nome: this.fb.nonNullable.control(this.data?.nome ?? '', [
+      Validators.required,
+      Validators.maxLength(150),
+    ]),
+    email: this.fb.nonNullable.control(this.data?.email ?? '', [
+      Validators.required,
+      Validators.email,
+      Validators.maxLength(150),
+    ]),
+    cpf: this.fb.nonNullable.control(this.data?.cpf ? formatCpf(this.data.cpf) : '', [
+      Validators.required,
+      cpfValidator,
+    ]),
+    dataNascimento: this.fb.control<Date | null>(
+      parseIsoDate(this.data?.dataNascimento),
+      Validators.required,
+    ),
+    telefone: this.fb.nonNullable.control(
+      this.data?.telefone ? formatTelefoneBr(this.data.telefone) : '',
+      [Validators.maxLength(15), telefoneBrValidator],
+    ),
   });
+
+  protected onCpfInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const formatted = formatCpf(input.value);
+    input.value = formatted;
+    this.form.controls.cpf.setValue(formatted, { emitEvent: false });
+  }
+
+  protected onTelefoneInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const formatted = formatTelefoneBr(input.value);
+    input.value = formatted;
+    this.form.controls.telefone.setValue(formatted, { emitEvent: false });
+  }
 
   protected fechar(): void {
     this.dialogRef.close(false);
@@ -228,12 +303,18 @@ export class AlunoFormDialog {
     }
 
     const value = this.form.getRawValue();
+    const dataNascimento = value.dataNascimento;
+    if (!dataNascimento) {
+      return;
+    }
+
+    const telefoneDigits = onlyDigits(value.telefone);
     const payload = {
       nome: value.nome.trim(),
       email: value.email.trim(),
-      cpf: value.cpf,
-      dataNascimento: value.dataNascimento,
-      telefone: value.telefone.trim() || undefined,
+      cpf: onlyDigits(value.cpf),
+      dataNascimento: toIsoDate(dataNascimento),
+      telefone: telefoneDigits || undefined,
     };
 
     this.salvando.set(true);

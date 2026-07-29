@@ -1,6 +1,7 @@
 package br.com.techne.msbackend.application.usecases.interactors;
 
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import br.com.techne.msbackend.application.ports.CursoPort;
 import br.com.techne.msbackend.application.ports.DisciplinaPort;
@@ -20,6 +21,7 @@ public class UpdateDisciplinaInteractor implements UpdateDisciplinaUseCase {
     }
 
     @Override
+    @Transactional
     public Disciplina execute(final String codigoCurso, final String codigoDisciplina, final Disciplina dados) {
         final Curso curso = cursoPort.buscarPorCodigo(codigoCurso)
                 .orElseThrow(() -> new IllegalArgumentException(

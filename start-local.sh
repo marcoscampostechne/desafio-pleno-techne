@@ -96,6 +96,10 @@ is_mysql_running() {
   [[ "$running" == "true" ]]
 }
 
+container_exists() {
+  docker inspect "$MYSQL_CONTAINER" >/dev/null 2>&1
+}
+
 ensure_mysql_up() {
   if is_mysql_running; then
     local status
@@ -105,8 +109,11 @@ ensure_mysql_up() {
       return 0
     fi
     echo "==> MySQL já está rodando. Aguardando ficar healthy..."
+  elif container_exists; then
+    echo "==> Container ${MYSQL_CONTAINER} encontrado parado. Iniciando..."
+    docker start "$MYSQL_CONTAINER" >/dev/null
   else
-    echo "==> Garantindo MySQL no ar..."
+    echo "==> Criando e iniciando MySQL..."
     "${COMPOSE_CMD[@]}" -f "$ROOT_DIR/docker-compose.yml" up -d mysql
   fi
 
@@ -129,10 +136,12 @@ ensure_mysql_up() {
   done
 }
 
+echo "==> Verificando MySQL..."
+ensure_mysql_up
+
 echo "==> Verificando se o banco já foi criado..."
 if is_database_ready; then
   echo "==> Banco já migrado. Pulando migrate.sh."
-  ensure_mysql_up
 else
   echo "==> Banco não encontrado ou incompleto. Executando migrate.sh..."
   bash "$ROOT_DIR/db-flyway/migrate.sh"

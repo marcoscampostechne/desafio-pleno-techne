@@ -1,6 +1,7 @@
 package br.com.techne.msbackend.application.usecases.interactors;
 
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import br.com.techne.msbackend.application.ports.AlunoPort;
 import br.com.techne.msbackend.application.usecases.CreateAlunoUseCase;
@@ -16,6 +17,7 @@ public class CreateAlunoInteractor implements CreateAlunoUseCase {
     }
 
     @Override
+    @Transactional
     public Aluno execute(final Aluno aluno) {
         final String cpf = normalizarCpf(aluno.getCpf());
         if (alunoPort.existePorCpf(cpf)) {

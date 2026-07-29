@@ -3,10 +3,16 @@ import { Curso } from '../models/curso';
 import { UnidadeEnsino } from '../models/unidade-ensino';
 import { Turma } from '../models/turma';
 
+export interface AlunoMatriculaResumo {
+  nome: string;
+  registroAcademico: string;
+}
+
 export interface MatriculaSelecao {
   unidade: UnidadeEnsino;
   curso: Curso;
   turma: Turma | null;
+  aluno: AlunoMatriculaResumo | null;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -20,6 +26,7 @@ export class MatriculaStateService {
       unidade,
       curso,
       turma: null,
+      aluno: null,
     });
   }
 
@@ -32,6 +39,19 @@ export class MatriculaStateService {
     this.selecao.set({
       ...atual,
       turma,
+      aluno: null,
+    });
+  }
+
+  definirAluno(aluno: AlunoMatriculaResumo): void {
+    const atual = this.selecao();
+    if (!atual) {
+      return;
+    }
+
+    this.selecao.set({
+      ...atual,
+      aluno,
     });
   }
 

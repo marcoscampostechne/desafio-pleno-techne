@@ -1,12 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 import { Aluno, CreateAlunoPayload, UpdateAlunoPayload } from '../models/aluno';
 
 @Injectable({ providedIn: 'root' })
 export class AlunoService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = '/alunos';
+  private readonly baseUrl = `${environment.apiUrl}/alunos`;
 
   listar(): Observable<Aluno[]> {
     return this.http.get<Aluno[]>(this.baseUrl);

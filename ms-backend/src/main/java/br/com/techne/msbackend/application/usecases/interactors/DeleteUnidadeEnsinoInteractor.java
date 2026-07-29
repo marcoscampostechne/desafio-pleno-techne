@@ -1,6 +1,7 @@
 package br.com.techne.msbackend.application.usecases.interactors;
 
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import br.com.techne.msbackend.application.ports.UnidadeEnsinoPort;
 import br.com.techne.msbackend.application.usecases.DeleteUnidadeEnsinoUseCase;
@@ -16,6 +17,7 @@ public class DeleteUnidadeEnsinoInteractor implements DeleteUnidadeEnsinoUseCase
     }
 
     @Override
+    @Transactional
     public void execute(final String codigo) {
         final UnidadeEnsino existente = unidadeEnsinoPort.buscarPorCodigo(codigo)
                 .orElseThrow(() -> new IllegalArgumentException(

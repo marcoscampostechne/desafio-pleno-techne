@@ -20,5 +20,6 @@ export class ManagerLayout {
     { label: 'Cursos', route: '/manager/cursos', icon: 'school' },
     { label: 'Disciplinas', route: '/manager/disciplinas', icon: 'menu_book' },
     { label: 'Turmas', route: '/manager/turmas', icon: 'groups' },
+    { label: 'Matrículas', route: '/manager/matriculas', icon: 'assignment' },
   ];
 }

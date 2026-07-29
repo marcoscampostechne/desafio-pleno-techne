@@ -1,6 +1,7 @@
 package br.com.techne.msbackend.application.usecases.interactors;
 
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import br.com.techne.msbackend.application.ports.CursoPort;
 import br.com.techne.msbackend.application.ports.UnidadeEnsinoPort;
@@ -21,6 +22,7 @@ public class CreateCursoInteractor implements CreateCursoUseCase {
     }
 
     @Override
+    @Transactional
     public Curso execute(final Curso curso) {
         if (cursoPort.existePorCodigo(curso.getCodigo())) {
             throw new IllegalStateException("Já existe curso com o código: " + curso.getCodigo());

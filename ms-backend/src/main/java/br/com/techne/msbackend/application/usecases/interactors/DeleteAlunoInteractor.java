@@ -1,6 +1,7 @@
 package br.com.techne.msbackend.application.usecases.interactors;
 
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import br.com.techne.msbackend.application.ports.AlunoPort;
 import br.com.techne.msbackend.application.usecases.DeleteAlunoUseCase;
@@ -16,6 +17,7 @@ public class DeleteAlunoInteractor implements DeleteAlunoUseCase {
     }
 
     @Override
+    @Transactional
     public void execute(final String registroAcademico) {
         final Aluno existente = alunoPort.buscarPorRegistroAcademico(registroAcademico)
                 .orElseThrow(() -> new IllegalArgumentException(

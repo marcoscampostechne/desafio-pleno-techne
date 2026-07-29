@@ -20,11 +20,24 @@ else
   MYSQL_SERVICE=mysql
 fi
 
-echo "==> Subindo MySQL com Docker Compose..."
-(
-  cd "$COMPOSE_DIR"
-  "${COMPOSE_CMD[@]}" "${COMPOSE_ARGS[@]}" up -d "$MYSQL_SERVICE"
-)
+MYSQL_CONTAINER="db-flyway-mysql"
+
+echo "==> Subindo MySQL..."
+if docker inspect "$MYSQL_CONTAINER" >/dev/null 2>&1; then
+  running="$(docker inspect --format='{{.State.Running}}' "$MYSQL_CONTAINER" 2>/dev/null || true)"
+  if [[ "$running" == "true" ]]; then
+    echo "==> Container ${MYSQL_CONTAINER} já está rodando. Reutilizando."
+  else
+    echo "==> Container ${MYSQL_CONTAINER} encontrado parado. Iniciando..."
+    docker start "$MYSQL_CONTAINER" >/dev/null
+  fi
+else
+  echo "==> Criando e iniciando MySQL com Docker Compose..."
+  (
+    cd "$COMPOSE_DIR"
+    "${COMPOSE_CMD[@]}" "${COMPOSE_ARGS[@]}" up -d "$MYSQL_SERVICE"
+  )
+fi
 
 echo "==> Aguardando MySQL ficar healthy..."
 TIMEOUT_SECONDS="${TIMEOUT_SECONDS:-120}"
