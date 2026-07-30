@@ -1,9 +1,8 @@
 package br.com.techne.msbackend.application.usecases.interactors;
 
-import java.util.List;
-
 import org.springframework.stereotype.Component;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.application.ports.UnidadeEnsinoPort;
 import br.com.techne.msbackend.application.usecases.ListUnidadeEnsinoUseCase;
 import br.com.techne.msbackend.domain.model.UnidadeEnsino;
@@ -18,7 +17,7 @@ public class ListUnidadeEnsinoInteractor implements ListUnidadeEnsinoUseCase {
     }
 
     @Override
-    public List<UnidadeEnsino> execute() {
-        return unidadeEnsinoPort.listarAtivas();
+    public PageResult<UnidadeEnsino> execute(final int page, final int size) {
+        return unidadeEnsinoPort.listarAtivas(page, size);
     }
 }

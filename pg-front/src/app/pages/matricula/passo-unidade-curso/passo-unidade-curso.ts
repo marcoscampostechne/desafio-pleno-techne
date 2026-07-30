@@ -5,6 +5,7 @@ import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { Router } from '@angular/router';
 import { Curso } from '../../../models/curso';
+import { LOOKUP_PAGE_SIZE } from '../../../models/page-response';
 import { UnidadeEnsino } from '../../../models/unidade-ensino';
 import { CursoService } from '../../../services/curso.service';
 import { MatriculaStateService } from '../../../services/matricula-state.service';
@@ -101,9 +102,9 @@ export class PassoUnidadeCurso implements OnInit {
     this.erroUnidades.set(null);
     this.form.controls.codigoUnidade.disable();
 
-    this.unidadeEnsinoService.listar().subscribe({
-      next: (unidades) => {
-        this.unidades.set(unidades);
+    this.unidadeEnsinoService.listar(0, LOOKUP_PAGE_SIZE).subscribe({
+      next: (page) => {
+        this.unidades.set(page.content);
         this.carregandoUnidades.set(false);
         this.form.controls.codigoUnidade.enable();
       },
@@ -118,9 +119,9 @@ export class PassoUnidadeCurso implements OnInit {
     this.carregandoCursos.set(true);
     this.erroCursos.set(null);
 
-    this.cursoService.listar().subscribe({
-      next: (cursos) => {
-        this.cursos.set(cursos);
+    this.cursoService.listar(0, LOOKUP_PAGE_SIZE).subscribe({
+      next: (page) => {
+        this.cursos.set(page.content);
         this.carregandoCursos.set(false);
       },
       error: () => {

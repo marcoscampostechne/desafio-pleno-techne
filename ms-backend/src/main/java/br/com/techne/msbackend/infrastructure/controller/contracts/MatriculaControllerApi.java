@@ -1,10 +1,9 @@
 package br.com.techne.msbackend.infrastructure.controller.contracts;
 
-import java.util.List;
-
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateMatriculaRequest;
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateMatriculaResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.GetMatriculaResponse;
+import br.com.techne.msbackend.infrastructure.controller.dto.PagedResponse;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -22,6 +21,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RequestMapping("/matriculas")
 @Tag(name = "Matrículas", description = "Operações de gerenciamento de matrículas")
@@ -38,31 +38,43 @@ public interface MatriculaControllerApi {
     ResponseEntity<CreateMatriculaResponse> criar(@Valid @RequestBody CreateMatriculaRequest request);
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @Operation(summary = "Listar matrículas", description = "Lista todas as matrículas cadastradas")
+    @Operation(summary = "Listar matrículas", description = "Lista todas as matrículas cadastradas com paginação")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Lista retornada com sucesso")
     })
-    ResponseEntity<List<GetMatriculaResponse>> listar();
+    ResponseEntity<PagedResponse<GetMatriculaResponse>> listar(
+            @Parameter(description = "Número da página (base 0)", example = "0")
+            @RequestParam(defaultValue = "0") int page,
+            @Parameter(description = "Quantidade de registros por página", example = "10")
+            @RequestParam(defaultValue = "10") int size);
 
     @GetMapping(value = "/aluno/{reg_academico}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @Operation(summary = "Listar matrículas por aluno", description = "Lista as matrículas de um aluno")
+    @Operation(summary = "Listar matrículas por aluno", description = "Lista as matrículas de um aluno com paginação")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Lista retornada com sucesso"),
             @ApiResponse(responseCode = "404", description = "Aluno não encontrado")
     })
-    ResponseEntity<List<GetMatriculaResponse>> listarPorAluno(
+    ResponseEntity<PagedResponse<GetMatriculaResponse>> listarPorAluno(
             @Parameter(description = "Registro acadêmico do aluno", example = "2026000001")
-            @PathVariable("reg_academico") String registroAcademico);
+            @PathVariable("reg_academico") String registroAcademico,
+            @Parameter(description = "Número da página (base 0)", example = "0")
+            @RequestParam(defaultValue = "0") int page,
+            @Parameter(description = "Quantidade de registros por página", example = "10")
+            @RequestParam(defaultValue = "10") int size);
 
     @GetMapping(value = "/turma/{cod_turma}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @Operation(summary = "Listar matrículas por turma", description = "Lista as matrículas de uma turma")
+    @Operation(summary = "Listar matrículas por turma", description = "Lista as matrículas de uma turma com paginação")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Lista retornada com sucesso"),
             @ApiResponse(responseCode = "404", description = "Turma não encontrada")
     })
-    ResponseEntity<List<GetMatriculaResponse>> listarPorTurma(
+    ResponseEntity<PagedResponse<GetMatriculaResponse>> listarPorTurma(
             @Parameter(description = "Código da turma", example = "ADS-SP-2026-1A")
-            @PathVariable("cod_turma") String codigoTurma);
+            @PathVariable("cod_turma") String codigoTurma,
+            @Parameter(description = "Número da página (base 0)", example = "0")
+            @RequestParam(defaultValue = "0") int page,
+            @Parameter(description = "Quantidade de registros por página", example = "10")
+            @RequestParam(defaultValue = "10") int size);
 
     @PutMapping(value = "/{id}/confirmar", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(

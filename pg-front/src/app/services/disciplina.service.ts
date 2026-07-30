@@ -7,18 +7,19 @@ import {
   Disciplina,
   UpdateDisciplinaPayload,
 } from '../models/disciplina';
+import { PageResponse } from '../models/page-response';
 
 @Injectable({ providedIn: 'root' })
 export class DisciplinaService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = `${environment.apiUrl}/disciplinas`;
 
-  listar(codigoCurso?: string): Observable<Disciplina[]> {
-    let params = new HttpParams();
+  listar(page = 0, size = 10, codigoCurso?: string): Observable<PageResponse<Disciplina>> {
+    let params = new HttpParams().set('page', page).set('size', size);
     if (codigoCurso) {
       params = params.set('codCurso', codigoCurso);
     }
-    return this.http.get<Disciplina[]>(this.baseUrl, { params });
+    return this.http.get<PageResponse<Disciplina>>(this.baseUrl, { params });
   }
 
   buscar(codigoCurso: string, codigo: string): Observable<Disciplina> {

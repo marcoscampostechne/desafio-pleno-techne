@@ -1,9 +1,8 @@
 package br.com.techne.msbackend.application.usecases.interactors;
 
-import java.util.List;
-
 import org.springframework.stereotype.Component;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.application.ports.MatriculaPort;
 import br.com.techne.msbackend.application.ports.TurmaPort;
 import br.com.techne.msbackend.application.usecases.ListMatriculaByTurmaUseCase;
@@ -22,10 +21,10 @@ public class ListMatriculaByTurmaInteractor implements ListMatriculaByTurmaUseCa
     }
 
     @Override
-    public List<Matricula> execute(final String codigoTurma) {
+    public PageResult<Matricula> execute(final String codigoTurma, final int page, final int size) {
         final Turma turma = turmaPort.buscarPorCodigo(codigoTurma)
                 .orElseThrow(() -> new IllegalArgumentException(
                         "Turma não encontrada para o código: " + codigoTurma));
-        return matriculaPort.listarPorIdTurma(turma.getId());
+        return matriculaPort.listarPorIdTurma(turma.getId(), page, size);
     }
 }

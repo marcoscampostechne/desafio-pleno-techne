@@ -1,9 +1,8 @@
 package br.com.techne.msbackend.application.usecases.interactors;
 
-import java.util.List;
-
 import org.springframework.stereotype.Component;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.application.ports.AlunoPort;
 import br.com.techne.msbackend.application.ports.MatriculaPort;
 import br.com.techne.msbackend.application.usecases.ListMatriculaByAlunoUseCase;
@@ -22,10 +21,10 @@ public class ListMatriculaByAlunoInteractor implements ListMatriculaByAlunoUseCa
     }
 
     @Override
-    public List<Matricula> execute(final String registroAcademico) {
+    public PageResult<Matricula> execute(final String registroAcademico, final int page, final int size) {
         final Aluno aluno = alunoPort.buscarPorRegistroAcademico(registroAcademico)
                 .orElseThrow(() -> new IllegalArgumentException(
                         "Aluno não encontrado para o registro acadêmico: " + registroAcademico));
-        return matriculaPort.listarPorIdAluno(aluno.getId());
+        return matriculaPort.listarPorIdAluno(aluno.getId(), page, size);
     }
 }

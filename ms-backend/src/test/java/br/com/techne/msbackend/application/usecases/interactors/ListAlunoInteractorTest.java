@@ -12,6 +12,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.application.ports.AlunoPort;
 import br.com.techne.msbackend.domain.model.Aluno;
 
@@ -26,12 +27,12 @@ class ListAlunoInteractorTest {
 
     @Test
     void execute_delegaListarAtivosAoPort() {
-        final List<Aluno> ativos = List.of(new Aluno());
-        when(alunoPort.listarAtivos()).thenReturn(ativos);
+        final PageResult<Aluno> page = new PageResult<>(List.of(new Aluno()), 0, 10, 1);
+        when(alunoPort.listarAtivos(0, 10)).thenReturn(page);
 
-        final List<Aluno> resultado = interactor.execute();
+        final PageResult<Aluno> resultado = interactor.execute(0, 10);
 
-        assertSame(ativos, resultado);
-        verify(alunoPort).listarAtivos();
+        assertSame(page, resultado);
+        verify(alunoPort).listarAtivos(0, 10);
     }
 }

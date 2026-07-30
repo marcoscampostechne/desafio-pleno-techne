@@ -8,6 +8,7 @@ import {
   MatDialogTitle,
 } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { Aluno } from '../../../models/aluno';
 import { Matricula } from '../../../models/matricula';
 import { AlunoService } from '../../../services/aluno.service';
@@ -22,7 +23,7 @@ const DIALOG_OPTIONS = {
 
 @Component({
   selector: 'app-manager-matriculas',
-  imports: [MatIconButton, MatIcon],
+  imports: [MatIconButton, MatIcon, MatPaginator],
   templateUrl: './manager-matriculas.html',
   styleUrl: './manager-matriculas.scss',
 })
@@ -33,8 +34,18 @@ export class ManagerMatriculas implements OnInit {
   protected readonly matriculas = signal<Matricula[]>([]);
   protected readonly carregando = signal(true);
   protected readonly erro = signal<string | null>(null);
+  protected readonly pageIndex = signal(0);
+  protected readonly pageSize = signal(10);
+  protected readonly totalCount = signal(0);
+  protected readonly pageSizeOptions = [5, 10, 25, 50];
 
   ngOnInit(): void {
+    this.carregar();
+  }
+
+  protected onPageChange(event: PageEvent): void {
+    this.pageIndex.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
     this.carregar();
   }
 
@@ -63,9 +74,10 @@ export class ManagerMatriculas implements OnInit {
   private carregar(): void {
     this.carregando.set(true);
     this.erro.set(null);
-    this.matriculaService.listar().subscribe({
-      next: (matriculas) => {
-        this.matriculas.set(matriculas);
+    this.matriculaService.listar(this.pageIndex(), this.pageSize()).subscribe({
+      next: (page) => {
+        this.matriculas.set(page.content);
+        this.totalCount.set(page.totalElements);
         this.carregando.set(false);
       },
       error: () => {

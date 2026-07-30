@@ -14,7 +14,7 @@
     <p class="manager-page__loading">Carregando disciplinas...</p>
   } @else if (erro()) {
     <p class="manager-page__error">{{ erro() }}</p>
-  } @else if (disciplinas().length === 0) {
+  } @else if (totalCount() === 0) {
     <p class="manager-page__empty">Nenhuma disciplina cadastrada.</p>
   } @else {
     <div class="manager-page__table-wrap">
@@ -61,6 +61,15 @@
           }
         </tbody>
       </table>
+      <mat-paginator
+        class="manager-page__paginator"
+        [length]="totalCount()"
+        [pageIndex]="pageIndex()"
+        [pageSize]="pageSize()"
+        [pageSizeOptions]="pageSizeOptions"
+        (page)="onPageChange($event)"
+        aria-label="Selecionar página de disciplinas"
+      />
     </div>
   }
 </section>

@@ -1,10 +1,12 @@
 package br.com.techne.msbackend.infrastructure.adapters;
 
-import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Component;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.application.ports.CursoPort;
 import br.com.techne.msbackend.application.ports.TurmaPort;
 import br.com.techne.msbackend.domain.model.Turma;
@@ -51,11 +53,13 @@ public class TurmaJpaAdapter implements TurmaPort {
     }
 
     @Override
-    public List<Turma> listarAtivas() {
-        return repository.findByAtivoTrue().stream()
-                .map(mapper::toDomain)
-                .map(this::enrich)
-                .toList();
+    public PageResult<Turma> listarAtivas(final int page, final int size) {
+        final Page<TurmaEntity> result = repository.findByAtivoTrue(PageRequest.of(page, size));
+        return new PageResult<>(
+                result.getContent().stream().map(mapper::toDomain).map(this::enrich).toList(),
+                result.getNumber(),
+                result.getSize(),
+                result.getTotalElements());
     }
 
     @Override

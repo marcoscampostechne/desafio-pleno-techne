@@ -1,8 +1,8 @@
 package br.com.techne.msbackend.application.ports;
 
-import java.util.List;
 import java.util.Optional;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.domain.model.Turma;
 
 public interface TurmaPort {
@@ -13,7 +13,7 @@ public interface TurmaPort {
 
     Optional<Turma> buscarPorCodigo(String codigo);
 
-    List<Turma> listarAtivas();
+    PageResult<Turma> listarAtivas(int page, int size);
 
     boolean existePorCodigo(String codigo);
 }

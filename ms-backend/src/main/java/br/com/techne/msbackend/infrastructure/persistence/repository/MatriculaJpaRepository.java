@@ -1,7 +1,8 @@
 package br.com.techne.msbackend.infrastructure.persistence.repository;
 
-import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -12,9 +13,9 @@ public interface MatriculaJpaRepository extends JpaRepository<MatriculaEntity, L
 
     boolean existsByIdAlunoAndIdTurma(Long idAluno, Long idTurma);
 
-    List<MatriculaEntity> findByIdAluno(Long idAluno);
+    Page<MatriculaEntity> findByIdAluno(Long idAluno, Pageable pageable);
 
-    List<MatriculaEntity> findByIdTurma(Long idTurma);
+    Page<MatriculaEntity> findByIdTurma(Long idTurma, Pageable pageable);
 
-    List<MatriculaEntity> findAllByOrderByDataMatriculaDesc();
+    Page<MatriculaEntity> findAllByOrderByDataMatriculaDesc(Pageable pageable);
 }

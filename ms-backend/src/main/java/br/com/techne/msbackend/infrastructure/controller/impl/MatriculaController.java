@@ -1,7 +1,6 @@
 package br.com.techne.msbackend.infrastructure.controller.impl;
 
-import java.util.List;
-
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.application.usecases.CancelMatriculaUseCase;
 import br.com.techne.msbackend.application.usecases.ConfirmMatriculaUseCase;
 import br.com.techne.msbackend.application.usecases.CreateMatriculaUseCase;
@@ -13,6 +12,7 @@ import br.com.techne.msbackend.infrastructure.controller.contracts.MatriculaCont
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateMatriculaRequest;
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateMatriculaResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.GetMatriculaResponse;
+import br.com.techne.msbackend.infrastructure.controller.dto.PagedResponse;
 import br.com.techne.msbackend.infrastructure.mapper.MatriculaMapper;
 
 import org.springframework.http.HttpStatus;
@@ -59,29 +59,45 @@ public class MatriculaController implements MatriculaControllerApi {
     }
 
     @Override
-    public ResponseEntity<List<GetMatriculaResponse>> listar() {
-        return ResponseEntity.ok(listMatriculaUseCase.execute().stream()
-                .map(matriculaMapper::toResponse)
-                .toList());
+    public ResponseEntity<PagedResponse<GetMatriculaResponse>> listar(final int page, final int size) {
+        final PageResult<Matricula> result = listMatriculaUseCase.execute(page, size);
+        return ResponseEntity.ok(PagedResponse.of(
+                result.content().stream().map(matriculaMapper::toResponse).toList(),
+                result.page(),
+                result.size(),
+                result.totalElements(),
+                result.totalPages()));
     }
 
     @Override
-    public ResponseEntity<List<GetMatriculaResponse>> listarPorAluno(final String registroAcademico) {
+    public ResponseEntity<PagedResponse<GetMatriculaResponse>> listarPorAluno(
+            final String registroAcademico, final int page, final int size) {
         try {
-            return ResponseEntity.ok(listMatriculaByAlunoUseCase.execute(registroAcademico).stream()
-                    .map(matriculaMapper::toResponse)
-                    .toList());
+            final PageResult<Matricula> result =
+                    listMatriculaByAlunoUseCase.execute(registroAcademico, page, size);
+            return ResponseEntity.ok(PagedResponse.of(
+                    result.content().stream().map(matriculaMapper::toResponse).toList(),
+                    result.page(),
+                    result.size(),
+                    result.totalElements(),
+                    result.totalPages()));
         } catch (final IllegalArgumentException ex) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, ex.getMessage());
         }
     }
 
     @Override
-    public ResponseEntity<List<GetMatriculaResponse>> listarPorTurma(final String codigoTurma) {
+    public ResponseEntity<PagedResponse<GetMatriculaResponse>> listarPorTurma(
+            final String codigoTurma, final int page, final int size) {
         try {
-            return ResponseEntity.ok(listMatriculaByTurmaUseCase.execute(codigoTurma).stream()
-                    .map(matriculaMapper::toResponse)
-                    .toList());
+            final PageResult<Matricula> result =
+                    listMatriculaByTurmaUseCase.execute(codigoTurma, page, size);
+            return ResponseEntity.ok(PagedResponse.of(
+                    result.content().stream().map(matriculaMapper::toResponse).toList(),
+                    result.page(),
+                    result.size(),
+                    result.totalElements(),
+                    result.totalPages()));
         } catch (final IllegalArgumentException ex) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, ex.getMessage());
         }

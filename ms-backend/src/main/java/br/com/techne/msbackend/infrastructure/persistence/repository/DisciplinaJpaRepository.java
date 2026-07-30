@@ -1,8 +1,9 @@
 package br.com.techne.msbackend.infrastructure.persistence.repository;
 
-import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -13,9 +14,9 @@ public interface DisciplinaJpaRepository extends JpaRepository<DisciplinaEntity,
 
     Optional<DisciplinaEntity> findByIdCursoAndCodigo(Long idCurso, String codigo);
 
-    List<DisciplinaEntity> findByAtivoTrue();
+    Page<DisciplinaEntity> findByAtivoTrue(Pageable pageable);
 
-    List<DisciplinaEntity> findByIdCursoAndAtivoTrue(Long idCurso);
+    Page<DisciplinaEntity> findByIdCursoAndAtivoTrue(Long idCurso, Pageable pageable);
 
     boolean existsByIdCursoAndCodigo(Long idCurso, String codigo);
 }

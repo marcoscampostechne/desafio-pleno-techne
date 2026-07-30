@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
@@ -7,6 +7,7 @@ import {
   CreateMatriculaResponse,
   Matricula,
 } from '../models/matricula';
+import { PageResponse } from '../models/page-response';
 
 @Injectable({ providedIn: 'root' })
 export class MatriculaService {
@@ -17,16 +18,27 @@ export class MatriculaService {
     return this.http.post<CreateMatriculaResponse>(this.baseUrl, payload);
   }
 
-  listarPorAluno(registroAcademico: string): Observable<Matricula[]> {
-    return this.http.get<Matricula[]>(`${this.baseUrl}/aluno/${registroAcademico}`);
+  listarPorAluno(
+    registroAcademico: string,
+    page = 0,
+    size = 10,
+  ): Observable<PageResponse<Matricula>> {
+    const params = new HttpParams().set('page', page).set('size', size);
+    return this.http.get<PageResponse<Matricula>>(`${this.baseUrl}/aluno/${registroAcademico}`, {
+      params,
+    });
   }
 
-  listarPorTurma(codigoTurma: string): Observable<Matricula[]> {
-    return this.http.get<Matricula[]>(`${this.baseUrl}/turma/${codigoTurma}`);
+  listarPorTurma(codigoTurma: string, page = 0, size = 10): Observable<PageResponse<Matricula>> {
+    const params = new HttpParams().set('page', page).set('size', size);
+    return this.http.get<PageResponse<Matricula>>(`${this.baseUrl}/turma/${codigoTurma}`, {
+      params,
+    });
   }
 
-  listar(): Observable<Matricula[]> {
-    return this.http.get<Matricula[]>(this.baseUrl);
+  listar(page = 0, size = 10): Observable<PageResponse<Matricula>> {
+    const params = new HttpParams().set('page', page).set('size', size);
+    return this.http.get<PageResponse<Matricula>>(this.baseUrl, { params });
   }
 
   confirmar(id: number): Observable<Matricula> {

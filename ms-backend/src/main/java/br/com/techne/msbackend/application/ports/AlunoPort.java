@@ -1,8 +1,8 @@
 package br.com.techne.msbackend.application.ports;
 
-import java.util.List;
 import java.util.Optional;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.domain.model.Aluno;
 
 public interface AlunoPort {
@@ -13,7 +13,7 @@ public interface AlunoPort {
 
     Optional<Aluno> buscarPorRegistroAcademico(String registroAcademico);
 
-    List<Aluno> listarAtivos();
+    PageResult<Aluno> listarAtivos(int page, int size);
 
     boolean existePorEmail(String email);
 

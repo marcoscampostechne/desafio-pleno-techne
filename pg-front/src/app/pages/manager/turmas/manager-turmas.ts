@@ -12,10 +12,12 @@ import {
 import { MatFormField, MatLabel, MatSuffix } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { startWith } from 'rxjs';
 import { Curso } from '../../../models/curso';
+import { LOOKUP_PAGE_SIZE } from '../../../models/page-response';
 import { Turma } from '../../../models/turma';
 import { UnidadeEnsino } from '../../../models/unidade-ensino';
 import { CursoService } from '../../../services/curso.service';
@@ -33,7 +35,7 @@ const DIALOG_OPTIONS = {
 
 @Component({
   selector: 'app-manager-turmas',
-  imports: [MatIconButton, MatIcon],
+  imports: [MatIconButton, MatIcon, MatPaginator],
   templateUrl: './manager-turmas.html',
   styleUrl: './manager-turmas.scss',
 })
@@ -44,8 +46,18 @@ export class ManagerTurmas implements OnInit {
   protected readonly turmas = signal<Turma[]>([]);
   protected readonly carregando = signal(true);
   protected readonly erro = signal<string | null>(null);
+  protected readonly pageIndex = signal(0);
+  protected readonly pageSize = signal(10);
+  protected readonly totalCount = signal(0);
+  protected readonly pageSizeOptions = [5, 10, 25, 50];
 
   ngOnInit(): void {
+    this.carregar();
+  }
+
+  protected onPageChange(event: PageEvent): void {
+    this.pageIndex.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
     this.carregar();
   }
 
@@ -55,6 +67,7 @@ export class ManagerTurmas implements OnInit {
       .afterClosed()
       .subscribe((saved) => {
         if (saved) {
+          this.pageIndex.set(0);
           this.carregar();
         }
       });
@@ -85,9 +98,10 @@ export class ManagerTurmas implements OnInit {
   private carregar(): void {
     this.carregando.set(true);
     this.erro.set(null);
-    this.turmaService.listar().subscribe({
-      next: (turmas) => {
-        this.turmas.set(turmas);
+    this.turmaService.listar(this.pageIndex(), this.pageSize()).subscribe({
+      next: (page) => {
+        this.turmas.set(page.content);
+        this.totalCount.set(page.totalElements);
         this.carregando.set(false);
       },
       error: () => {
@@ -271,13 +285,14 @@ export class TurmaFormDialog implements OnInit {
   });
 
   ngOnInit(): void {
-    this.unidadeService.listar().subscribe({
-      next: (unidades) => this.unidades.set(unidades),
+    this.unidadeService.listar(0, LOOKUP_PAGE_SIZE).subscribe({
+      next: (page) => this.unidades.set(page.content),
       error: () => this.erro.set('Não foi possível carregar as unidades de ensino.'),
     });
 
-    this.cursoService.listar().subscribe({
-      next: (cursos) => {
+    this.cursoService.listar(0, LOOKUP_PAGE_SIZE).subscribe({
+      next: (page) => {
+        const cursos = page.content;
         this.cursos.set(cursos);
         if (this.data?.codigoCurso) {
           const curso = cursos.find((item) => item.codigo === this.data!.codigoCurso);

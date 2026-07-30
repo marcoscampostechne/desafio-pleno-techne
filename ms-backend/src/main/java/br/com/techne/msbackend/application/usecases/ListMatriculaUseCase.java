@@ -1,10 +1,9 @@
 package br.com.techne.msbackend.application.usecases;
 
-import java.util.List;
-
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.domain.model.Matricula;
 
 public interface ListMatriculaUseCase {
 
-    List<Matricula> execute();
+    PageResult<Matricula> execute(int page, int size);
 }

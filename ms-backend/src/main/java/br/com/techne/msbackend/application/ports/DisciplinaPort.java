@@ -1,8 +1,8 @@
 package br.com.techne.msbackend.application.ports;
 
-import java.util.List;
 import java.util.Optional;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.domain.model.Disciplina;
 
 public interface DisciplinaPort {
@@ -11,9 +11,9 @@ public interface DisciplinaPort {
 
     Optional<Disciplina> buscarPorCursoECodigo(Long idCurso, String codigo);
 
-    List<Disciplina> listarAtivas();
+    PageResult<Disciplina> listarAtivas(int page, int size);
 
-    List<Disciplina> listarAtivasPorCurso(Long idCurso);
+    PageResult<Disciplina> listarAtivasPorCurso(Long idCurso, int page, int size);
 
     boolean existePorCursoECodigo(Long idCurso, String codigo);
 }

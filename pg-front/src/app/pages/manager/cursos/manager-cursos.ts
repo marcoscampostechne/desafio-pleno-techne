@@ -11,8 +11,10 @@ import {
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { Curso } from '../../../models/curso';
+import { LOOKUP_PAGE_SIZE } from '../../../models/page-response';
 import { UnidadeEnsino } from '../../../models/unidade-ensino';
 import { CursoService } from '../../../services/curso.service';
 import { UnidadeEnsinoService } from '../../../services/unidade-ensino.service';
@@ -27,7 +29,7 @@ const DIALOG_OPTIONS = {
 
 @Component({
   selector: 'app-manager-cursos',
-  imports: [MatIconButton, MatIcon],
+  imports: [MatIconButton, MatIcon, MatPaginator],
   templateUrl: './manager-cursos.html',
   styleUrl: './manager-cursos.scss',
 })
@@ -38,8 +40,18 @@ export class ManagerCursos implements OnInit {
   protected readonly cursos = signal<Curso[]>([]);
   protected readonly carregando = signal(true);
   protected readonly erro = signal<string | null>(null);
+  protected readonly pageIndex = signal(0);
+  protected readonly pageSize = signal(10);
+  protected readonly totalCount = signal(0);
+  protected readonly pageSizeOptions = [5, 10, 25, 50];
 
   ngOnInit(): void {
+    this.carregar();
+  }
+
+  protected onPageChange(event: PageEvent): void {
+    this.pageIndex.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
     this.carregar();
   }
 
@@ -49,6 +61,7 @@ export class ManagerCursos implements OnInit {
       .afterClosed()
       .subscribe((saved) => {
         if (saved) {
+          this.pageIndex.set(0);
           this.carregar();
         }
       });
@@ -79,9 +92,10 @@ export class ManagerCursos implements OnInit {
   private carregar(): void {
     this.carregando.set(true);
     this.erro.set(null);
-    this.cursoService.listar().subscribe({
-      next: (cursos) => {
-        this.cursos.set(cursos);
+    this.cursoService.listar(this.pageIndex(), this.pageSize()).subscribe({
+      next: (page) => {
+        this.cursos.set(page.content);
+        this.totalCount.set(page.totalElements);
         this.carregando.set(false);
       },
       error: () => {
@@ -186,8 +200,8 @@ export class CursoFormDialog implements OnInit {
   });
 
   ngOnInit(): void {
-    this.unidadeService.listar().subscribe({
-      next: (unidades) => this.unidades.set(unidades),
+    this.unidadeService.listar(0, LOOKUP_PAGE_SIZE).subscribe({
+      next: (page) => this.unidades.set(page.content),
       error: () => this.erro.set('Não foi possível carregar as unidades de ensino.'),
     });
   }

@@ -1,9 +1,8 @@
 package br.com.techne.msbackend.application.usecases.interactors;
 
-import java.util.List;
-
 import org.springframework.stereotype.Component;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.application.ports.MatriculaPort;
 import br.com.techne.msbackend.application.usecases.ListMatriculaUseCase;
 import br.com.techne.msbackend.domain.model.Matricula;
@@ -18,7 +17,7 @@ public class ListMatriculaInteractor implements ListMatriculaUseCase {
     }
 
     @Override
-    public List<Matricula> execute() {
-        return matriculaPort.listarTodas();
+    public PageResult<Matricula> execute(final int page, final int size) {
+        return matriculaPort.listarTodas(page, size);
     }
 }

@@ -1,10 +1,9 @@
 package br.com.techne.msbackend.infrastructure.controller.contracts;
 
-import java.util.List;
-
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateUnidadeEnsinoRequest;
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateUnidadeEnsinoResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.GetUnidadeEnsinoResponse;
+import br.com.techne.msbackend.infrastructure.controller.dto.PagedResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.UpdateUnidadeEnsinoRequest;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -24,6 +23,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RequestMapping("/unidades-ensino")
 @Tag(name = "Unidades de Ensino", description = "Operações de gerenciamento de unidades de ensino")
@@ -38,11 +38,15 @@ public interface UnidadeEnsinoControllerApi {
     ResponseEntity<CreateUnidadeEnsinoResponse> criar(@Valid @RequestBody CreateUnidadeEnsinoRequest request);
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @Operation(summary = "Listar unidades de ensino", description = "Lista as unidades de ensino ativas")
+    @Operation(summary = "Listar unidades de ensino", description = "Lista as unidades de ensino ativas com paginação")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Lista retornada com sucesso")
     })
-    ResponseEntity<List<GetUnidadeEnsinoResponse>> listar();
+    ResponseEntity<PagedResponse<GetUnidadeEnsinoResponse>> listar(
+            @Parameter(description = "Número da página (base 0)", example = "0")
+            @RequestParam(defaultValue = "0") int page,
+            @Parameter(description = "Quantidade de registros por página", example = "10")
+            @RequestParam(defaultValue = "10") int size);
 
     @GetMapping(value = "/{cod_unidade}", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Buscar unidade de ensino", description = "Busca uma unidade de ensino pelo código")

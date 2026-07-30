@@ -12,6 +12,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.application.ports.TurmaPort;
 import br.com.techne.msbackend.domain.model.Turma;
 
@@ -26,12 +27,12 @@ class ListTurmaInteractorTest {
 
     @Test
     void execute_delegaListarAtivasAoPort() {
-        final List<Turma> ativas = List.of(new Turma());
-        when(turmaPort.listarAtivas()).thenReturn(ativas);
+        final PageResult<Turma> page = new PageResult<>(List.of(new Turma()), 0, 10, 1);
+        when(turmaPort.listarAtivas(0, 10)).thenReturn(page);
 
-        final List<Turma> resultado = interactor.execute();
+        final PageResult<Turma> resultado = interactor.execute(0, 10);
 
-        assertSame(ativas, resultado);
-        verify(turmaPort).listarAtivas();
+        assertSame(page, resultado);
+        verify(turmaPort).listarAtivas(0, 10);
     }
 }

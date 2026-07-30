@@ -1,7 +1,6 @@
 package br.com.techne.msbackend.infrastructure.controller.impl;
 
-import java.util.List;
-
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.application.usecases.CreateDisciplinaUseCase;
 import br.com.techne.msbackend.application.usecases.DeleteDisciplinaUseCase;
 import br.com.techne.msbackend.application.usecases.GetDisciplinaUseCase;
@@ -12,6 +11,7 @@ import br.com.techne.msbackend.infrastructure.controller.contracts.DisciplinaCon
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateDisciplinaRequest;
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateDisciplinaResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.GetDisciplinaResponse;
+import br.com.techne.msbackend.infrastructure.controller.dto.PagedResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.UpdateDisciplinaRequest;
 import br.com.techne.msbackend.infrastructure.mapper.DisciplinaMapper;
 
@@ -56,11 +56,16 @@ public class DisciplinaController implements DisciplinaControllerApi {
     }
 
     @Override
-    public ResponseEntity<List<GetDisciplinaResponse>> listar(final String codigoCurso) {
+    public ResponseEntity<PagedResponse<GetDisciplinaResponse>> listar(
+            final String codigoCurso, final int page, final int size) {
         try {
-            return ResponseEntity.ok(listDisciplinaUseCase.execute(codigoCurso).stream()
-                    .map(disciplinaMapper::toResponse)
-                    .toList());
+            final PageResult<Disciplina> result = listDisciplinaUseCase.execute(codigoCurso, page, size);
+            return ResponseEntity.ok(PagedResponse.of(
+                    result.content().stream().map(disciplinaMapper::toResponse).toList(),
+                    result.page(),
+                    result.size(),
+                    result.totalElements(),
+                    result.totalPages()));
         } catch (final IllegalStateException ex) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, ex.getMessage());
         }

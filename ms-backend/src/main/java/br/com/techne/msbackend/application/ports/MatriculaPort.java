@@ -1,8 +1,8 @@
 package br.com.techne.msbackend.application.ports;
 
-import java.util.List;
 import java.util.Optional;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.domain.model.Matricula;
 
 public interface MatriculaPort {
@@ -11,11 +11,11 @@ public interface MatriculaPort {
 
     Optional<Matricula> buscarPorId(Long id);
 
-    List<Matricula> listarPorIdAluno(Long idAluno);
+    PageResult<Matricula> listarPorIdAluno(Long idAluno, int page, int size);
 
-    List<Matricula> listarPorIdTurma(Long idTurma);
+    PageResult<Matricula> listarPorIdTurma(Long idTurma, int page, int size);
 
-    List<Matricula> listarTodas();
+    PageResult<Matricula> listarTodas(int page, int size);
 
     boolean existePorAlunoETurma(Long idAluno, Long idTurma);
 }

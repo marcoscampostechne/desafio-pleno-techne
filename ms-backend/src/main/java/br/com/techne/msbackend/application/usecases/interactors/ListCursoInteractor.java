@@ -1,9 +1,8 @@
 package br.com.techne.msbackend.application.usecases.interactors;
 
-import java.util.List;
-
 import org.springframework.stereotype.Component;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.application.ports.CursoPort;
 import br.com.techne.msbackend.application.usecases.ListCursoUseCase;
 import br.com.techne.msbackend.domain.model.Curso;
@@ -18,7 +17,7 @@ public class ListCursoInteractor implements ListCursoUseCase {
     }
 
     @Override
-    public List<Curso> execute() {
-        return cursoPort.listarAtivos();
+    public PageResult<Curso> execute(final int page, final int size) {
+        return cursoPort.listarAtivos(page, size);
     }
 }

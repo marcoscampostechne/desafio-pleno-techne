@@ -16,9 +16,23 @@ Repositório do Desafio Pleno da Techne.
 - Java 21
 - Node.js **20.19.0** (recomendado via [nvm](https://github.com/nvm-sh/nvm))
 
-### Início rápido
+### Opção 1 — Stack completa com Docker
 
-Na raiz do repositório:
+Na pasta raiz:
+
+```bash
+docker compose up -d
+```
+
+Para recriar os containers:
+
+```bash
+docker compose up -d --build --force-recreate
+```
+
+Sobe MySQL, aplica as migrations Flyway, o backend e o frontend.
+
+### Opção 2 — Scripts locais (MySQL no Docker; API e front na máquina)
 
 **Linux / macOS / WSL**
 
@@ -32,15 +46,20 @@ Na raiz do repositório:
 start-local.bat
 ```
 
-O script sobe o MySQL (e aplica as migrations se necessário), inicia o backend e o frontend.
+O script sobe o MySQL (e aplica as migrations se necessário), inicia o backend e o frontend. Pressione `Ctrl+C` no terminal do script para encerrar backend e frontend.
 
 ### URLs
 
-| Serviço   | Endereço                                      |
-|-----------|-----------------------------------------------|
-| Frontend  | http://localhost:4200                         |
-| Backend   | http://localhost:8060                         |
-| Swagger   | http://localhost:8060/swagger-ui.html         |
-| MySQL     | `localhost:3306` (banco `ms_backend`, user/senha `root`/`root`) |
+| Serviço   | Endereço                                                              |
+|-----------|-----------------------------------------------------------------------|
+| Frontend  | http://localhost:4200                                                 |
+| Backend   | http://localhost:8060                                                 |
+| Swagger   | http://localhost:8060/swagger-ui.html                                 |
+| MySQL     | `localhost:3306` (banco `ms_backend`, user/senha `root`/`root`)       |
 
-Pressione `Ctrl+C` no terminal do script para encerrar backend e frontend.
+### Testes do backend
+
+```bash
+cd ms-backend
+./mvnw test
+```

@@ -1,9 +1,8 @@
 package br.com.techne.msbackend.application.usecases.interactors;
 
-import java.util.List;
-
 import org.springframework.stereotype.Component;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.application.ports.TurmaPort;
 import br.com.techne.msbackend.application.usecases.ListTurmaUseCase;
 import br.com.techne.msbackend.domain.model.Turma;
@@ -18,7 +17,7 @@ public class ListTurmaInteractor implements ListTurmaUseCase {
     }
 
     @Override
-    public List<Turma> execute() {
-        return turmaPort.listarAtivas();
+    public PageResult<Turma> execute(final int page, final int size) {
+        return turmaPort.listarAtivas(page, size);
     }
 }

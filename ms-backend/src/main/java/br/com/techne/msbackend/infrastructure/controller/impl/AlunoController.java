@@ -1,7 +1,6 @@
 package br.com.techne.msbackend.infrastructure.controller.impl;
 
-import java.util.List;
-
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.application.usecases.CreateAlunoUseCase;
 import br.com.techne.msbackend.application.usecases.DeleteAlunoUseCase;
 import br.com.techne.msbackend.application.usecases.GetAlunoUseCase;
@@ -12,6 +11,7 @@ import br.com.techne.msbackend.infrastructure.controller.contracts.AlunoControll
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateAlunoRequest;
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateAlunoResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.GetAlunoResponse;
+import br.com.techne.msbackend.infrastructure.controller.dto.PagedResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.UpdateAlunoRequest;
 import br.com.techne.msbackend.infrastructure.mapper.AlunoMapper;
 
@@ -56,8 +56,14 @@ public class AlunoController implements AlunoControllerApi {
     }
 
     @Override
-    public ResponseEntity<List<GetAlunoResponse>> listar() {
-        return ResponseEntity.ok(listAlunoUseCase.execute().stream().map(alunoMapper::toResponse).toList());
+    public ResponseEntity<PagedResponse<GetAlunoResponse>> listar(final int page, final int size) {
+        final PageResult<Aluno> result = listAlunoUseCase.execute(page, size);
+        return ResponseEntity.ok(PagedResponse.of(
+                result.content().stream().map(alunoMapper::toResponse).toList(),
+                result.page(),
+                result.size(),
+                result.totalElements(),
+                result.totalPages()));
     }
 
     @Override

@@ -88,11 +88,22 @@
 }
 
 .manager-page__table tr:last-child td {
-  border-bottom: none;
+  border-bottom: 1px solid rgb(132 255 255 / 10%);
 }
 
 .manager-page__table tr:hover td {
   background: rgb(132 255 255 / 4%);
+}
+
+.manager-page__paginator {
+  background: transparent;
+  border-top: 1px solid rgb(132 255 255 / 10%);
+  color: var(--app-accent-muted);
+}
+
+.manager-page__paginator .mat-mdc-paginator-container {
+  padding: 0.35rem 0.75rem;
+  min-height: 3rem;
 }
 
 .manager-page__actions {

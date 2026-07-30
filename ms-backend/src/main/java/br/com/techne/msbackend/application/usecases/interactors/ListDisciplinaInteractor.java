@@ -1,9 +1,8 @@
 package br.com.techne.msbackend.application.usecases.interactors;
 
-import java.util.List;
-
 import org.springframework.stereotype.Component;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.application.ports.CursoPort;
 import br.com.techne.msbackend.application.ports.DisciplinaPort;
 import br.com.techne.msbackend.application.usecases.ListDisciplinaUseCase;
@@ -22,13 +21,13 @@ public class ListDisciplinaInteractor implements ListDisciplinaUseCase {
     }
 
     @Override
-    public List<Disciplina> execute(final String codigoCurso) {
+    public PageResult<Disciplina> execute(final String codigoCurso, final int page, final int size) {
         if (codigoCurso == null || codigoCurso.isBlank()) {
-            return disciplinaPort.listarAtivas();
+            return disciplinaPort.listarAtivas(page, size);
         }
         final Curso curso = cursoPort.buscarPorCodigo(codigoCurso)
                 .orElseThrow(() -> new IllegalStateException(
                         "Curso não encontrado para o código: " + codigoCurso));
-        return disciplinaPort.listarAtivasPorCurso(curso.getId());
+        return disciplinaPort.listarAtivasPorCurso(curso.getId(), page, size);
     }
 }

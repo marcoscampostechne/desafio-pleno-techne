@@ -1,8 +1,8 @@
 package br.com.techne.msbackend.application.ports;
 
-import java.util.List;
 import java.util.Optional;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.domain.model.Curso;
 
 public interface CursoPort {
@@ -13,7 +13,7 @@ public interface CursoPort {
 
     Optional<Curso> buscarPorCodigo(String codigo);
 
-    List<Curso> listarAtivos();
+    PageResult<Curso> listarAtivos(int page, int size);
 
     boolean existePorCodigo(String codigo);
 }

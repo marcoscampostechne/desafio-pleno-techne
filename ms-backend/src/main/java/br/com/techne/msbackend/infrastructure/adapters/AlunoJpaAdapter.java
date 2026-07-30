@@ -1,11 +1,13 @@
 package br.com.techne.msbackend.infrastructure.adapters;
 
-import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.application.ports.AlunoPort;
 import br.com.techne.msbackend.domain.model.Aluno;
 import br.com.techne.msbackend.infrastructure.mapper.AlunoMapper;
@@ -59,10 +61,13 @@ public class AlunoJpaAdapter implements AlunoPort {
     }
 
     @Override
-    public List<Aluno> listarAtivos() {
-        return alunoJpaRepository.findByAtivoTrue().stream()
-                .map(alunoMapper::toDomain)
-                .toList();
+    public PageResult<Aluno> listarAtivos(final int page, final int size) {
+        final Page<AlunoEntity> result = alunoJpaRepository.findByAtivoTrue(PageRequest.of(page, size));
+        return new PageResult<>(
+                result.getContent().stream().map(alunoMapper::toDomain).toList(),
+                result.getNumber(),
+                result.getSize(),
+                result.getTotalElements());
     }
 
     @Override

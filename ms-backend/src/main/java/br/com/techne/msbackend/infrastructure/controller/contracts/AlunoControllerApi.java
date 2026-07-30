@@ -1,10 +1,9 @@
 package br.com.techne.msbackend.infrastructure.controller.contracts;
 
-import java.util.List;
-
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateAlunoRequest;
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateAlunoResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.GetAlunoResponse;
+import br.com.techne.msbackend.infrastructure.controller.dto.PagedResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.UpdateAlunoRequest;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -24,6 +23,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RequestMapping("/alunos")
 @Tag(name = "Alunos", description = "Operações de gerenciamento de alunos")
@@ -38,11 +38,15 @@ public interface AlunoControllerApi {
     ResponseEntity<CreateAlunoResponse> criarAluno(@Valid @RequestBody CreateAlunoRequest request);
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @Operation(summary = "Listar alunos", description = "Lista os alunos ativos")
+    @Operation(summary = "Listar alunos", description = "Lista os alunos ativos com paginação")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Lista retornada com sucesso")
     })
-    ResponseEntity<List<GetAlunoResponse>> listar();
+    ResponseEntity<PagedResponse<GetAlunoResponse>> listar(
+            @Parameter(description = "Número da página (base 0)", example = "0")
+            @RequestParam(defaultValue = "0") int page,
+            @Parameter(description = "Quantidade de registros por página", example = "10")
+            @RequestParam(defaultValue = "10") int size);
 
     @GetMapping(value = "/{reg_academico}", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Buscar aluno", description = "Busca um aluno pelo registro acadêmico")

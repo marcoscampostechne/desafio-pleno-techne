@@ -10,7 +10,7 @@
     <p class="manager-page__loading">Carregando matrículas...</p>
   } @else if (erro()) {
     <p class="manager-page__error">{{ erro() }}</p>
-  } @else if (matriculas().length === 0) {
+  } @else if (totalCount() === 0) {
     <p class="manager-page__empty">Nenhuma matrícula realizada.</p>
   } @else {
     <div class="manager-page__table-wrap">
@@ -53,6 +53,15 @@
           }
         </tbody>
       </table>
+      <mat-paginator
+        class="manager-page__paginator"
+        [length]="totalCount()"
+        [pageIndex]="pageIndex()"
+        [pageSize]="pageSize()"
+        [pageSizeOptions]="pageSizeOptions"
+        (page)="onPageChange($event)"
+        aria-label="Selecionar página de matrículas"
+      />
     </div>
   }
 </section>

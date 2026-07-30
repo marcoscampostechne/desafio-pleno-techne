@@ -1,8 +1,9 @@
 package br.com.techne.msbackend.infrastructure.persistence.repository;
 
-import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -13,7 +14,7 @@ public interface AlunoJpaRepository extends JpaRepository<AlunoEntity, Long> {
 
     Optional<AlunoEntity> findByRegistroAcademico(String registroAcademico);
 
-    List<AlunoEntity> findByAtivoTrue();
+    Page<AlunoEntity> findByAtivoTrue(Pageable pageable);
 
     boolean existsByEmail(String email);
 

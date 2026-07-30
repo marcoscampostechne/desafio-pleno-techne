@@ -1,7 +1,6 @@
 package br.com.techne.msbackend.infrastructure.controller.impl;
 
-import java.util.List;
-
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.application.usecases.CreateUnidadeEnsinoUseCase;
 import br.com.techne.msbackend.application.usecases.DeleteUnidadeEnsinoUseCase;
 import br.com.techne.msbackend.application.usecases.GetUnidadeEnsinoUseCase;
@@ -12,6 +11,7 @@ import br.com.techne.msbackend.infrastructure.controller.contracts.UnidadeEnsino
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateUnidadeEnsinoRequest;
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateUnidadeEnsinoResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.GetUnidadeEnsinoResponse;
+import br.com.techne.msbackend.infrastructure.controller.dto.PagedResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.UpdateUnidadeEnsinoRequest;
 import br.com.techne.msbackend.infrastructure.mapper.UnidadeEnsinoMapper;
 
@@ -56,11 +56,14 @@ public class UnidadeEnsinoController implements UnidadeEnsinoControllerApi {
     }
 
     @Override
-    public ResponseEntity<List<GetUnidadeEnsinoResponse>> listar() {
-        final List<GetUnidadeEnsinoResponse> response = listUnidadeEnsinoUseCase.execute().stream()
-                .map(unidadeEnsinoMapper::toResponse)
-                .toList();
-        return ResponseEntity.ok(response);
+    public ResponseEntity<PagedResponse<GetUnidadeEnsinoResponse>> listar(final int page, final int size) {
+        final PageResult<UnidadeEnsino> result = listUnidadeEnsinoUseCase.execute(page, size);
+        return ResponseEntity.ok(PagedResponse.of(
+                result.content().stream().map(unidadeEnsinoMapper::toResponse).toList(),
+                result.page(),
+                result.size(),
+                result.totalElements(),
+                result.totalPages()));
     }
 
     @Override

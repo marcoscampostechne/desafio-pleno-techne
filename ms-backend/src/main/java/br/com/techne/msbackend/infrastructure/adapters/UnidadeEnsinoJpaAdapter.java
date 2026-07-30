@@ -1,10 +1,12 @@
 package br.com.techne.msbackend.infrastructure.adapters;
 
-import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Component;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.application.ports.UnidadeEnsinoPort;
 import br.com.techne.msbackend.domain.model.UnidadeEnsino;
 import br.com.techne.msbackend.infrastructure.mapper.UnidadeEnsinoMapper;
@@ -45,8 +47,13 @@ public class UnidadeEnsinoJpaAdapter implements UnidadeEnsinoPort {
     }
 
     @Override
-    public List<UnidadeEnsino> listarAtivas() {
-        return repository.findByAtivoTrue().stream().map(mapper::toDomain).toList();
+    public PageResult<UnidadeEnsino> listarAtivas(final int page, final int size) {
+        final Page<UnidadeEnsinoEntity> result = repository.findByAtivoTrue(PageRequest.of(page, size));
+        return new PageResult<>(
+                result.getContent().stream().map(mapper::toDomain).toList(),
+                result.getNumber(),
+                result.getSize(),
+                result.getTotalElements());
     }
 
     @Override

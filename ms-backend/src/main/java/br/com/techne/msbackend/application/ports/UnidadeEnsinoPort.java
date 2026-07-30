@@ -1,8 +1,8 @@
 package br.com.techne.msbackend.application.ports;
 
-import java.util.List;
 import java.util.Optional;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.domain.model.UnidadeEnsino;
 
 public interface UnidadeEnsinoPort {
@@ -13,7 +13,7 @@ public interface UnidadeEnsinoPort {
 
     Optional<UnidadeEnsino> buscarPorCodigo(String codigo);
 
-    List<UnidadeEnsino> listarAtivas();
+    PageResult<UnidadeEnsino> listarAtivas(int page, int size);
 
     boolean existePorCodigo(String codigo);
 

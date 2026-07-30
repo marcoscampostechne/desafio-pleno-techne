@@ -1,10 +1,9 @@
 package br.com.techne.msbackend.application.usecases;
 
-import java.util.List;
-
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.domain.model.Turma;
 
 public interface ListTurmaUseCase {
 
-    List<Turma> execute();
+    PageResult<Turma> execute(int page, int size);
 }

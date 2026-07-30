@@ -1,10 +1,9 @@
 package br.com.techne.msbackend.infrastructure.controller.contracts;
 
-import java.util.List;
-
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateTurmaRequest;
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateTurmaResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.GetTurmaResponse;
+import br.com.techne.msbackend.infrastructure.controller.dto.PagedResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.UpdateTurmaRequest;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -24,6 +23,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RequestMapping("/turmas")
 @Tag(name = "Turmas", description = "Operações de gerenciamento de turmas")
@@ -38,11 +38,15 @@ public interface TurmaControllerApi {
     ResponseEntity<CreateTurmaResponse> criar(@Valid @RequestBody CreateTurmaRequest request);
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @Operation(summary = "Listar turmas", description = "Lista as turmas ativas")
+    @Operation(summary = "Listar turmas", description = "Lista as turmas ativas com paginação")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Lista retornada com sucesso")
     })
-    ResponseEntity<List<GetTurmaResponse>> listar();
+    ResponseEntity<PagedResponse<GetTurmaResponse>> listar(
+            @Parameter(description = "Número da página (base 0)", example = "0")
+            @RequestParam(defaultValue = "0") int page,
+            @Parameter(description = "Quantidade de registros por página", example = "10")
+            @RequestParam(defaultValue = "10") int size);
 
     @GetMapping(value = "/{cod_turma}", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Buscar turma", description = "Busca uma turma pelo código")

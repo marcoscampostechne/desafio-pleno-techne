@@ -1,10 +1,12 @@
 package br.com.techne.msbackend.infrastructure.adapters;
 
-import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Component;
 
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.application.ports.AlunoPort;
 import br.com.techne.msbackend.application.ports.CursoPort;
 import br.com.techne.msbackend.application.ports.MatriculaPort;
@@ -58,27 +60,34 @@ public class MatriculaJpaAdapter implements MatriculaPort {
     }
 
     @Override
-    public List<Matricula> listarPorIdAluno(final Long idAluno) {
-        return repository.findByIdAluno(idAluno).stream()
-                .map(mapper::toDomain)
-                .map(this::enrich)
-                .toList();
+    public PageResult<Matricula> listarPorIdAluno(final Long idAluno, final int page, final int size) {
+        final Page<MatriculaEntity> result = repository.findByIdAluno(idAluno, PageRequest.of(page, size));
+        return new PageResult<>(
+                result.getContent().stream().map(mapper::toDomain).map(this::enrich).toList(),
+                result.getNumber(),
+                result.getSize(),
+                result.getTotalElements());
     }
 
     @Override
-    public List<Matricula> listarPorIdTurma(final Long idTurma) {
-        return repository.findByIdTurma(idTurma).stream()
-                .map(mapper::toDomain)
-                .map(this::enrich)
-                .toList();
+    public PageResult<Matricula> listarPorIdTurma(final Long idTurma, final int page, final int size) {
+        final Page<MatriculaEntity> result = repository.findByIdTurma(idTurma, PageRequest.of(page, size));
+        return new PageResult<>(
+                result.getContent().stream().map(mapper::toDomain).map(this::enrich).toList(),
+                result.getNumber(),
+                result.getSize(),
+                result.getTotalElements());
     }
 
     @Override
-    public List<Matricula> listarTodas() {
-        return repository.findAllByOrderByDataMatriculaDesc().stream()
-                .map(mapper::toDomain)
-                .map(this::enrich)
-                .toList();
+    public PageResult<Matricula> listarTodas(final int page, final int size) {
+        final Page<MatriculaEntity> result =
+                repository.findAllByOrderByDataMatriculaDesc(PageRequest.of(page, size));
+        return new PageResult<>(
+                result.getContent().stream().map(mapper::toDomain).map(this::enrich).toList(),
+                result.getNumber(),
+                result.getSize(),
+                result.getTotalElements());
     }
 
     @Override

@@ -1,10 +1,9 @@
 package br.com.techne.msbackend.infrastructure.controller.contracts;
 
-import java.util.List;
-
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateDisciplinaRequest;
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateDisciplinaResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.GetDisciplinaResponse;
+import br.com.techne.msbackend.infrastructure.controller.dto.PagedResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.UpdateDisciplinaRequest;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -39,14 +38,18 @@ public interface DisciplinaControllerApi {
     ResponseEntity<CreateDisciplinaResponse> criar(@Valid @RequestBody CreateDisciplinaRequest request);
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    @Operation(summary = "Listar disciplinas", description = "Lista disciplinas ativas, com filtro opcional por curso")
+    @Operation(summary = "Listar disciplinas", description = "Lista disciplinas ativas com paginação, com filtro opcional por curso")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Lista retornada com sucesso"),
             @ApiResponse(responseCode = "400", description = "Curso informado não encontrado")
     })
-    ResponseEntity<List<GetDisciplinaResponse>> listar(
+    ResponseEntity<PagedResponse<GetDisciplinaResponse>> listar(
             @Parameter(description = "Código do curso para filtrar", example = "ADS-SP")
-            @RequestParam(value = "codCurso", required = false) String codigoCurso);
+            @RequestParam(value = "codCurso", required = false) String codigoCurso,
+            @Parameter(description = "Número da página (base 0)", example = "0")
+            @RequestParam(defaultValue = "0") int page,
+            @Parameter(description = "Quantidade de registros por página", example = "10")
+            @RequestParam(defaultValue = "10") int size);
 
     @GetMapping(value = "/{cod_curso}/{cod_disciplina}", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Buscar disciplina", description = "Busca disciplina pelo código do curso e da disciplina")

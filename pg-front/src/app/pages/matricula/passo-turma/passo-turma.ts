@@ -3,6 +3,7 @@ import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatRadioButton, MatRadioGroup } from '@angular/material/radio';
 import { Router } from '@angular/router';
+import { LOOKUP_PAGE_SIZE } from '../../../models/page-response';
 import { Turma } from '../../../models/turma';
 import { MatriculaStateService } from '../../../services/matricula-state.service';
 import { TurmaService } from '../../../services/turma.service';
@@ -79,9 +80,9 @@ export class PassoTurma implements OnInit {
     this.carregando.set(true);
     this.erro.set(null);
 
-    this.turmaService.listar().subscribe({
-      next: (turmas) => {
-        this.turmas.set(turmas);
+    this.turmaService.listar(0, LOOKUP_PAGE_SIZE).subscribe({
+      next: (page) => {
+        this.turmas.set(page.content);
         this.carregando.set(false);
       },
       error: () => {

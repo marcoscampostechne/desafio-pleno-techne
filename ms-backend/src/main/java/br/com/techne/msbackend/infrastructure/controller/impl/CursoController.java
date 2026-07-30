@@ -1,7 +1,6 @@
 package br.com.techne.msbackend.infrastructure.controller.impl;
 
-import java.util.List;
-
+import br.com.techne.msbackend.application.model.PageResult;
 import br.com.techne.msbackend.application.usecases.CreateCursoUseCase;
 import br.com.techne.msbackend.application.usecases.DeleteCursoUseCase;
 import br.com.techne.msbackend.application.usecases.GetCursoUseCase;
@@ -12,6 +11,7 @@ import br.com.techne.msbackend.infrastructure.controller.contracts.CursoControll
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateCursoRequest;
 import br.com.techne.msbackend.infrastructure.controller.dto.CreateCursoResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.GetCursoResponse;
+import br.com.techne.msbackend.infrastructure.controller.dto.PagedResponse;
 import br.com.techne.msbackend.infrastructure.controller.dto.UpdateCursoRequest;
 import br.com.techne.msbackend.infrastructure.mapper.CursoMapper;
 
@@ -56,8 +56,14 @@ public class CursoController implements CursoControllerApi {
     }
 
     @Override
-    public ResponseEntity<List<GetCursoResponse>> listar() {
-        return ResponseEntity.ok(listCursoUseCase.execute().stream().map(cursoMapper::toResponse).toList());
+    public ResponseEntity<PagedResponse<GetCursoResponse>> listar(final int page, final int size) {
+        final PageResult<Curso> result = listCursoUseCase.execute(page, size);
+        return ResponseEntity.ok(PagedResponse.of(
+                result.content().stream().map(cursoMapper::toResponse).toList(),
+                result.page(),
+                result.size(),
+                result.totalElements(),
+                result.totalPages()));
     }
 
     @Override
