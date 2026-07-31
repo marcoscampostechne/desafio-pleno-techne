@@ -8,6 +8,10 @@ Repositório do Desafio Pleno da Techne.
 - **pg-front** — Interface web em **Angular 21** com **Angular Material** e **TypeScript**. Consome a API do backend e oferece as telas de gestão acadêmica.
 - **db-flyway** — Migrations de banco com **Flyway** e **MySQL**. Cria o schema, tabelas e dados iniciais do sistema.
 
+## Documentação
+
+- [Arquitetura](docs/ARQUITETURA.md) — estrutura e integração dos três projetos, modelo de dados e casos de uso.
+
 ## Como iniciar localmente
 
 ### Pré-requisitos
